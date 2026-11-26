@@ -2,21 +2,21 @@ Slide: 1
 Format: 
 Heading: 
 Description: 
-Image: images/Krampus tide.jpg
+Image: images/Black Shuck Friday Web Header.jpg
 Show Text: false
 ---
 Slide: 2
+Format: 
+Heading: 
+Description: 
+Image: images/Krampus tide.jpg
+Show Text: false
+---
+Slide: 3
 Format: SHOP UPDATE
 Heading: Mari Lwyd
 Description: Mari Lwyd items available at The Folklore Box
 Image: images/Mari Lwyd Web Header.jpg
-Show Text: false
----
-Slide: 3
-Format: 
-Heading: 
-Description: 
-Image: images/Black Shuck Friday Web Header.jpg
 Show Text: false
 ---
 Slide: 4
