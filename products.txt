@@ -1793,7 +1793,7 @@ The Tote Bag is made from 100% Recycled Westford Mill cotton.
 Title: Black Shuck Leaping T-Shirt
 Main Image: images/k-shuck-leaping-final-1.jpg
 Images: images/k-shuck-leaping-final-2.jpg, images/size-guide.jpg
-Sections: T-Shirts
+Sections: T-Shirts, Black Shuck
 Size: 
 Materials: 100% Organic ringspun combed cotton
 Postal Class: Totes & T-shirts
@@ -1821,7 +1821,7 @@ See images for sizes.
 Title: Black Shuck Leaping Tote Bag
 Main Image: images/tote-black-shuck-leaping-final-1.jpg
 Images: images/tote-black-shuck-leaping-final-2.jpg, images/tote-black-shuck-leaping-final-3.jpg
-Sections: Tote Bags
+Sections: Tote Bags, Black Shuck
 Size: 380 x 420mm
 Materials: 100% recycled cotton 170gsm
 Postal Class: Totes & T-shirts
@@ -1847,7 +1847,7 @@ The Tote Bag is made from 100% Recycled Westford Mill cotton.
 Title: Black Shuck Head T-Shirt
 Main Image: images/k-shuck-head-final-1.jpg
 Images: images/k-shuck-head-final-2.jpg, images/size-guide.jpg
-Sections: T-Shirts
+Sections: T-Shirts, Black Shuck
 Size: S/M/L/XL/XXL
 Materials: 100% Organic ringspun combed cotton
 Postal Class: Totes & T-shirts
@@ -1875,7 +1875,7 @@ See images for sizes.
 Title: Black Shuck Head Tote Bag
 Main Image: images/tote-black-shuck-head-final-1.jpg
 Images: images/tote-black-shuck-head-final-2.jpg, images/tote-black-shuck-head-final-3.jpg
-Sections: Tote Bags
+Sections: Tote Bags, Black Shuck
 Size: 380 x 420mm
 Materials: 100% recycled cotton 170gsm
 Postal Class: Totes & T-shirts
@@ -1901,7 +1901,7 @@ The Tote Bag is made from 100% Recycled Westford Mill cotton.
 Title: A4 Print Leaping Shuck
 Main Image: images/A4-print-shuck-leaping-1.jpg
 Images: 
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Black Shuck
 Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -1923,7 +1923,7 @@ On the exact same day, about 13 miles away at Holy Trinity Church in Blythburgh,
 Title: A4 Print Shuck face
 Main Image: images/A4-print-shuck-head-1.jpg
 Images: 
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Black Shuck
 Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -1945,7 +1945,7 @@ On the exact same day, about 13 miles away at Holy Trinity Church in Blythburgh,
 Title: Black Shuck Wooden Hanging Decoration
 Main Image: images/shuck-hanging decoration-2026.jpg
 Images: images/shuck-hanging decoration-2026-2.jpg
-Sections: Hanging Decorations
+Sections: Hanging Decorations, Black Shuck
 Size: 60 x 90 x 3mm
 Materials: birch plywood, black paint, red velvet ribbon
 Postal Class: Hanging Decorations
@@ -1961,7 +1961,7 @@ Description: This listing is for my Black Shuck hanging decoration, laser cut in
 Title: Black Shuck Birch Plywood Pin Badge
 Main Image: images/badge-black-shuck-head-4.jpg
 Images: images/badge-black-shuck-head-2.jpg, images/badge-black-shuck-head-3.jpg, images/badge-black-shuck-head-1.jpg, images/badge-black-shuck-head-5.jpg
-Sections: Badges
+Sections: Badges, Black Shuck
 Size: 38 x 40 x 3mm
 Materials: birch plywood, black paint, red velvet ribbon
 Postal Class: Second Class Large Letter
@@ -2350,7 +2350,7 @@ Please look at my other listings for similar items and save on shipping. The pho
 Title: SHUCK Issue 1 - The Dark
 Main Image: images/shuck-product-image-issue-1.jpg
 Images: 
-Sections: Zines
+Sections: Zines, Black Shuck
 Size: A5 - 148 x 210mm
 Materials: 250gsm silk cover, 130 gsm silk pages, ink
 Postal Class: Second Class Large Letter
@@ -2716,7 +2716,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Shuck Zine Cover Print – Black Shuck Illustration, The Dark Issue
 Main Image: images/print-a4-shuck-zine-art-2.jpg
 Images: images/print-a4-shuck-zine-art-1.jpg
-Sections: A3 Art Prints
+Sections: A3 Art Prints, Black Shuck
 Size: A3 - 297 x 420mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -4246,7 +4246,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Black Shuck Hanging Clock - The devil dog - The folklore box - assembled
 Main Image: images/clock-black-shuck-hanging-1.jpg
 Images: images/clock-black-shuck-hanging-2.jpg, images/clock-black-shuck-hanging-3.jpg, images/clock-black-shuck-hanging-4.jpg, images/clock-black-shuck-hanging-5.jpg, images/clock-black-shuck-hanging-6.jpg, images/clock-black-shuck-hanging-7.jpg, images/clock-black-shuck-hanging-8.jpg
-Sections: Clocks
+Sections: Clocks, Black Shuck
 Size: Standard
 Materials: Please Update
 Postal Class: Second Class Large Letter
@@ -5258,7 +5258,7 @@ The packaging may differ to the photographs depending on other items in the orde
 Title: Leaping Black Shuck Decoration – Birch Plywood Devil Dog Folk Art
 Main Image: images/standing-leaping-black-shuck-1.jpg
 Images: 
-Sections: Standing Decorations
+Sections: Standing Decorations, Black Shuck
 Size: Standard
 Materials: birch plywood, black paint, red velvet ribbon
 Postal Class: Second Class Large Letter
