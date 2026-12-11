@@ -274,7 +274,7 @@ Images: images/IMG_5444.jpg, images/IMG_5445.jpg, images/IMG_5447.jpg
 Sections: Badges
 Size: 50 x 50 x 3mm
 Materials: birch plywood, black paint, metal
-Postal Class: First Class Letter
+Postal Class: Wooden Badges
 Item Cost: 8
 Stock: 10
 Stock S: 10
@@ -322,7 +322,7 @@ Images: images/IMG_5439.jpg, images/IMG_5437.jpg, images/IMG_5447.jpg
 Sections: Badges
 Size: 50 x 50 x 3mm
 Materials: birch plywood, black paint, metal
-Postal Class: First Class Letter
+Postal Class: Wooden Badges
 Item Cost: 8
 Stock: 10
 Stock S: 10
@@ -370,7 +370,7 @@ Images: images/IMG_5431.jpg, images/IMG_5447.jpg
 Sections: Badges
 Size: 50 x 50 x 3mm
 Materials: birch plywood, black paint, metal
-Postal Class: First Class Letter
+Postal Class: Wooden Badges
 Item Cost: 8
 Stock: 10
 Stock S: 10
