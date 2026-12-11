@@ -2213,7 +2213,7 @@ Images: images/badge-memento-mori-skeleton-2.jpg, images/badge-memento-mori-skel
 Sections: Badges
 Size: 48x22mm
 Materials: Birch wood, metal, rubber
-Postal Class: 
+Postal Class: Second Class Large Letter
 Item Cost: 6.00
 Stock: 10
 Stock S: 10
@@ -5371,3 +5371,4 @@ Please be aware that there may be slight differences in colouring with each piec
 The uptmost care is taken with the packaging so this piece will be suitable to send as a gift. Let me know if you would like any sentiments included in the box and I will be happy to write them for you.
 
 The packaging may differ to the photographs depending on other items in the order. Thank you card and sticker may vary due to availability.
+---
