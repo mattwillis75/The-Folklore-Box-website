@@ -109,6 +109,7 @@
             margin: 0 auto;
             background: #000000;
             user-select: none;
+            isolation: isolate;
         }
 
         #base-map {
@@ -117,25 +118,27 @@
             height: auto;
         }
 
-        /* Stage 2: Hoverable Location Highlight */
-        .map-hotspot {
+        /* Stage 2: SVG Multiply Location Overlays */
+        #map-overlay-svg {
             position: absolute;
-            opacity: 0;
-            cursor: pointer;
-            transition: opacity 0.2s ease;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: 5;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        .map-hotspot {
+            fill: var(--accent-red);
+            fill-opacity: 0;
+            cursor: pointer;
+            pointer-events: all;
+            transition: fill-opacity 0.2s ease;
         }
 
         .map-hotspot:hover {
-            opacity: 1;
-        }
-
-       /* Godfrey's Village Shop position */
-        #hotspot-village-shop {
-            top: 3.9%;
-            left: 37%;
-            width: 21.5%;
-            height: auto;
+            fill-opacity: 1;
         }
         /* Stage 3: Location Description Popup */
         #location-popup {
@@ -378,13 +381,15 @@
             <!-- Stage 1: Base Map -->
             <img id="base-map" src="images/Game/wirdston-in-the-wold-map-1.jpg" alt="Wirdston-in-the-Wold Village Map">
 
-            <!-- Stage 2: Hoverable Village Shop Highlight -->
-            <img id="hotspot-village-shop"
-                 class="map-hotspot"
-                 data-location="villageShop"
-                 src="images/Game/the-village-shop-highlight.png"
-                 alt="Godfrey's Village Shop"
-                 title="Godfrey's Village Shop">
+            <!-- Stage 2: SVG Multiply Hotspots (0 to 1000 coordinate grid) -->
+            <svg id="map-overlay-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <polygon id="hotspot-village-shop"
+                         class="map-hotspot"
+                         data-location="villageShop"
+                         points="420,68 495,68 505,118 548,145 560,212 546,222 544,304 475,294 404,304 400,222 390,212 410,128">
+                    <title>Godfrey's Village Shop</title>
+                </polygon>
+            </svg>
 
             <!-- Stage 3: Location Description Popup -->
             <div id="location-popup">
