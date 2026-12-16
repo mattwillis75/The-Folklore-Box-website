@@ -4,27 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UK Folklore Map | The Folklore Box</title>
-    <meta name="description" content="Explore the myths, cryptids, and hauntings of Norfolk on our interactive folklore map.">
-    
-    <!-- Apple iOS Fullscreen Web App Tags -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Folklore Map">
+    <meta name="description" content="Explore the myths, cryptids, and hauntings of Norfolk on our interactive folklore game.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;600&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- REQUIRED FOR CHECKOUT: EmailJS & PayPal SDKs -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script type="text/javascript">
-       (function(){ emailjs.init({ publicKey: "qI6ltlwzFXECV29P8", }); })();
-    </script>
-    <script src="https://www.paypal.com/sdk/js?client-id=BAAyFEECFHCgIYSVAcx3GUqT0FI1rHhhU_mwYJxRf6ngeAPN3zYdx3W4a1tCIEHivTFLxU7oFEeDD1NIIs&currency=GBP&locale=en_GB"></script>
-
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     
     <style>
         /* --- GLOBAL STYLES --- */
@@ -33,17 +18,10 @@
             --text-color: #ffffff;
             --accent-red: #cc0000;
             --header-bg: rgba(0, 0, 0, 0.85);
-            --font-body: 'Lato', sans-serif;
         }
 
-        html { overflow-y: scroll; scrollbar-color: #333333 transparent; }
-        ::-webkit-scrollbar { width: 12px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 6px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent-red); }
-
         body {
-            font-family: var(--font-body);
+            font-family: 'Lato', sans-serif;
             font-weight: 300;
             background-color: var(--bg-color);
             color: var(--text-color);
@@ -51,7 +29,6 @@
             padding: 0;
             line-height: 1.6;
             overflow-x: hidden;
-            overflow-y: scroll;
         }
 
         h1, h2, h3, h4, h5, h6 { font-family: 'Spectral', serif; font-weight: 400; color: #ffffff; }
@@ -62,7 +39,7 @@
 
         /* Navigation & Dropdowns */
         nav ul { list-style: none; display: flex; align-items: center; gap: 2rem; margin: 0; padding: 0; }
-        nav a { text-decoration: none; color: #ffffff; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; transition: color 0.3s ease; font-family: var(--font-body); white-space: nowrap; }
+        nav a { text-decoration: none; color: #ffffff; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; transition: color 0.3s ease; font-family: 'Lato', sans-serif; white-space: nowrap; }
         nav a:hover { color: var(--accent-red); }
         .active-page { color: var(--accent-red) !important; }
         
@@ -77,19 +54,12 @@
         .dropdown-content a:hover { background-color: #a30000; color: #ffffff; }
         .dropdown-divider { height: 1px; background-color: #ffffff; margin: 0 15px; }
 
-        /* Mobile Controls */
-        .mobile-controls { display: none; align-items: center; gap: 15px; z-index: 2005; }
-        .mobile-cart-btn { color: var(--accent-red); border: 1px solid var(--accent-red); padding: 0.4rem 0.8rem; border-radius: 3px; text-decoration: none; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-body); transition: all 0.3s ease; }
-        .mobile-cart-btn:hover { background: var(--accent-red); color: #ffffff; }
-
         /* Mobile Menu */
         .mobile-menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; z-index: 2005; }
         .mobile-menu-toggle span { width: 25px; height: 3px; background-color: #ffffff; transition: all 0.3s ease; border-radius: 3px; }
         
         @media (max-width: 1100px) {
-            .mobile-controls { display: flex; }
             .mobile-menu-toggle { display: flex; }
-            #nav-list li:last-child { display: none; }
             nav ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: rgba(0, 0, 0, 0.95); padding: 1rem 0; border-bottom: 1px solid #333; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
             nav ul.mobile-active { display: flex; }
             nav ul li { width: 100%; text-align: center; padding: 0.8rem 0; }
@@ -100,236 +70,251 @@
             .mobile-menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
         }
 
-        /* Wholesale Banner */
-        .wholesale-banner { background: #222; color: var(--accent-red); border-bottom: 1px solid #333; text-align: center; padding: 0.8rem 2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; margin-bottom: 1rem; display: none; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .exit-wholesale-btn { background: transparent; color: #fff; border: 1px solid var(--accent-red); padding: 0.4rem 1rem; font-family: var(--font-body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border-radius: 3px; transition: all 0.3s ease; }
-        .exit-wholesale-btn:hover { background: var(--accent-red); }
-
-        /* --- MAP SPECIFIC STYLES --- */
-        main { padding-top: 85px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-        
-        .map-header { text-align: center; padding: 3rem 2rem 0; } 
-        .map-header h1 { font-size: 3rem; margin-bottom: 0; } 
-        .map-header p { color: #aaa; font-style: italic; max-width: 800px; margin: 0 auto 0.5rem; }
-
-        /* Master Layout Container */
-        .map-wrapper {
-            width: 100%;
-            padding: 0 2rem 4rem; 
-            box-sizing: border-box;
+        /* --- INTERACTIVE GAME STYLES --- */
+        main {
+            padding-top: 120px;
+            padding-bottom: 4rem;
+            min-height: calc(100vh - 120px);
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            box-sizing: border-box;
         }
 
-        #app-container {
+        .game-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-header p {
+            color: #aaa;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Stage 1: Central Map Stage */
+        #game-stage {
             position: relative;
             width: 100%;
-            aspect-ratio: 1600 / 675.6; 
-            max-height: 80vh; 
-            max-width: calc(80vh * (1600 / 675.6)); 
-            background: #000;
-            transition: all 0.3s ease;
+            max-width: 720px;
+            margin: 0 auto;
+            background: #000000;
+            user-select: none;
         }
 
-        /* The Unified Border Overlay */
-        #border-overlay {
+        #base-map {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Stage 2: Hoverable Location Highlight */
+        .map-hotspot {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('border.png');
-            background-size: 100% 100%;
-            background-position: center;
-            background-repeat: no-repeat;
-            pointer-events: none; 
-            z-index: 998; 
+            opacity: 0;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            z-index: 5;
         }
 
-        /* Map Area */
-        #map { 
-            position: absolute; 
-            top: 4.3%; bottom: 4.88%; left: 2.1%; right: 22.08%; 
-            background: #000000; 
-            z-index: 1;
+        .map-hotspot:hover {
+            opacity: 1;
         }
 
-        /* Semantic Zoom Town Labels */
-        .town-label {
-            color: #ffffff; 
-            background-color: rgba(60, 60, 60, 0.85); 
-            padding: 2px 8px 2px 4px; 
-            border-radius: 20px; 
-            border: 1px solid rgba(255, 255, 255, 0.15); 
+        /* Godfrey's Village Shop position (tweak these 3 values if slightly off) */
+        #hotspot-village-shop {
+            top: 3%;
+            left: 38.5%;
+            width: 21.5%;
+            height: auto;
+        }
+
+        /* Stage 3: Location Description Popup */
+        #location-popup {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 78%;
+            background: #000000;
+            border: 1px solid #333333;
+            padding: 2.5rem 2rem 2rem;
+            box-sizing: border-box;
+            text-align: center;
+            z-index: 20;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+        }
+
+        #location-popup.active {
+            display: block;
+        }
+
+        .popup-placeholder-circle {
+            width: 110px;
+            height: 110px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+        }
+
+        #popup-description {
             font-family: 'Spectral', serif;
-            font-size: 16px;
-            font-weight: 600; 
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ffffff;
+            margin: 0 auto 2rem;
+            max-width: 440px;
+        }
+
+        .popup-choices {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+        }
+
+        .game-choice-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: 'Spectral', serif;
+            font-size: 1.15rem;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .game-choice-btn:hover {
+            color: var(--accent-red);
+        }
+
+        /* Stage 4: Character Dialogue Screen */
+        #dialogue-screen {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: #000000;
+            border: 1px solid #333333;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            z-index: 30;
+            gap: 1.75rem;
+            align-items: stretch;
+        }
+
+        #dialogue-screen.active {
+            display: flex;
+        }
+
+        .dialogue-portrait-col {
+            flex: 0 0 46%;
             display: flex;
             align-items: center;
-            gap: 6px;
-            white-space: nowrap; 
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .dialogue-portrait-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .dialogue-text-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            padding: 0.5rem 0.5rem 0.5rem 0;
+            overflow-y: auto;
+        }
+
+        #dialogue-speech {
+            font-family: 'Spectral', serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+
+        #dialogue-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            border-top: 1px solid #222222;
+            padding-top: 1.25rem;
+        }
+
+        .dialogue-option-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: 'Spectral', serif;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            text-align: left;
+            padding: 0;
             cursor: pointer;
-            width: max-content; 
+            transition: color 0.2s ease;
         }
-        .town-dot {
-            width: 8px; height: 8px; background-color: var(--accent-red);
-            border-radius: 50%; display: inline-block;
-            box-shadow: 0 0 8px rgba(204, 0, 0, 0.8); flex-shrink: 0;
-        }
-        .leaflet-image-layer { outline: 2px solid #000000; outline-offset: -1px; }
 
-        /* --- DESKTOP SIDEBAR --- */
-        #info-sidebar { 
-            position: absolute; 
-            top: 4.3%; bottom: 5.8%; left: 79%; right: 3.2%; 
-            padding: 1.5% 2% 2% 2%; 
-            box-sizing: border-box; 
-            z-index: 999; 
-            background: transparent; 
-            overflow-y: auto; 
-            font-family: 'Georgia', serif; 
+        .dialogue-option-btn:hover {
+            color: var(--accent-red);
         }
-        #info-sidebar::-webkit-scrollbar { width: 6px; }
-        #info-sidebar::-webkit-scrollbar-track { background: transparent; }
-        #info-sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 0px; }
 
-        .modal-content { display: flex; flex-direction: column; height: 100%; }
-        #empty-state { text-align: center; color: #666; margin-top: 50px; font-style: italic; }
+        @media (max-width: 600px) {
+            #location-popup {
+                width: 92%;
+                padding: 1.5rem 1.25rem;
+            }
+
+            #dialogue-screen {
+                position: fixed;
+                inset: 70px 1rem 1rem 1rem;
+                flex-direction: column;
+                overflow-y: auto;
+                z-index: 2500;
+            }
+
+            .dialogue-portrait-col {
+                flex: 0 0 auto;
+                max-height: 260px;
+            }
+        }
+
+        /* --- SLIDE OUT CART STYLES --- */
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); z-index: 3001; display: none; backdrop-filter: blur(3px); }
+        .cart-overlay.active { display: block; }
+        .cart-sidebar { position: fixed; top: 0; right: -500px; width: 500px; max-width: 100vw; height: 100vh; background: #0a0a0a; border-left: 1px solid #222; z-index: 3002; transition: right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); padding: 2rem; box-sizing: border-box; display: flex; flex-direction: column; overflow-y: auto; }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 1rem; margin-bottom: 1.5rem; flex-shrink: 0; }
+        .cart-header h2 { margin: 0; font-size: 2rem; }
+        .close-cart { font-size: 2.5rem; cursor: pointer; color: #fff; line-height: 1; transition: color 0.3s; }
+        .close-cart:hover { color: var(--accent-red); }
+        .cart-items-container { flex-grow: 1; margin-bottom: 1rem; padding-right: 0.5rem; overflow-y: visible; }
         
-        .modal-image-col img { width: 100%; height: auto; margin-bottom: 20px; border-radius: 2px; display: none; }
-        #sidebar-title { font-size: 1.8vw; margin: 0 0 5px 0; font-weight: normal; display: none; font-family: 'Spectral', serif; color: #fff;}
-        #sidebar-cat { font-size: 0.9vw; color: var(--accent-red); margin: 0 0 20px 0; display: none; text-transform: uppercase; letter-spacing: 1px;}
-        #sidebar-desc { font-size: 0.85vw; line-height: 1.6; display: none; color: #ddd; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #222; gap: 0.8rem; }
+        .cart-item-title { flex-grow: 1; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+        .cart-qty-controls { display: flex; align-items: center; gap: 0.5rem; background: #111; padding: 0.2rem 0.5rem; border-radius: 3px; border: 1px solid #333; }
+        .cart-qty-controls button { background: none; border: none; color: #fff; cursor: pointer; font-size: 1.2rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+        .cart-qty-controls button:hover { color: var(--accent-red); }
+        .cart-item-total { font-weight: bold; min-width: 60px; text-align: right; }
+        .remove-btn { background: none; border: none; color: #888; cursor: pointer; font-size: 1.5rem; padding: 0 0 0 0.5rem; transition: color 0.2s; }
+        .remove-btn:hover { color: var(--accent-red); }
         
-        #close-modal { display: none; }
-
-        /* --- MOBILE OVERLAY BUTTON --- */
-        #mobile-enter-overlay { display: none; }
-
-        /* --- FULL SCREEN OPTIMIZATION --- */
-        body.map-is-fullscreen { overflow: hidden; }
-        
-        body.map-is-fullscreen header,
-        body.map-is-fullscreen .map-header,
-        body.map-is-fullscreen footer {
-            display: none !important; 
-        }
-        
-        body.map-is-fullscreen .map-wrapper {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            width: 100vw; height: 100dvh; 
-            padding: 0; margin: 0; background: #000;
-            z-index: 9999;
-            display: flex; justify-content: center; align-items: center;
-            max-width: none;
-        }
-
-        /* --- MOBILE & TABLET MODAL LOGIC --- */
-        @media (max-width: 1100px) {
-            
-            /* Show the "Tap to Enter" overlay if not in fullscreen */
-            body:not(.map-is-fullscreen) #mobile-enter-overlay {
-                display: flex;
-                position: absolute;
-                top: 0; left: 0; width: 100%; height: 100%;
-                background: rgba(0, 0, 0, 0.85);
-                z-index: 1500;
-                justify-content: center;
-                align-items: center;
-                backdrop-filter: blur(3px);
-            }
-            .enter-map-btn {
-                background: var(--accent-red);
-                color: #fff;
-                padding: 1rem 2rem;
-                border: none;
-                font-family: var(--font-body);
-                font-size: 1.2rem;
-                font-weight: 600;
-                text-transform: uppercase;
-                border-radius: 4px;
-                cursor: pointer;
-                box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
-            }
-
-            body.map-is-fullscreen .map-wrapper { padding: 15px; box-sizing: border-box; }
-
-            /* Reset the container so it naturally fills the screen without rotating */
-            body.map-is-fullscreen #app-container {
-                position: relative; max-width: 100%; width: 100%; height: 100%; 
-                aspect-ratio: unset; transform: none; top: 0; left: 0;
-            }
-
-            body.map-is-fullscreen #map { top: 4%; bottom: 4%; left: 4%; right: 4%; }
-
-            /* Default Border (Landscape) */
-            body.map-is-fullscreen #border-overlay {
-                background-image: url('map-border-mobile.png'); width: 100%; height: 100%;
-                top: 0; left: 0; transform: none;
-            }
-
-            /* Pop-Up Modal Setup */
-            body.map-is-fullscreen #info-sidebar {
-                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-                background: rgba(10, 10, 10, 0.98); border: 1px solid #333; box-shadow: 0 10px 40px rgba(0,0,0,0.9);
-                border-radius: 8px; z-index: 9999; display: none; padding: 0; overflow: hidden; 
-            }
-            
-            body.map-is-fullscreen #info-sidebar.modal-active { display: block; }
-
-            /* Safe Close 'X' Button */
-            #close-modal {
-                display: flex; align-items: center; justify-content: center; position: absolute;
-                top: 20px; right: 20px; width: 40px; height: 40px; background: rgba(0,0,0,0.7);
-                border-radius: 50%; color: var(--accent-red); font-size: 2rem; cursor: pointer;
-                z-index: 10000; line-height: 1; border: 1px solid #333;
-            }
-
-            #empty-state { display: none !important; }
-
-            body.map-is-fullscreen #sidebar-content-area { width: 100%; height: 100%; box-sizing: border-box; }
-
-            /* === PORTRAIT ORIENTATION === */
-            @media (orientation: portrait) {
-                
-                /* ROTATE ONLY THE BORDER TO PREVENT SQUASHING */
-                body.map-is-fullscreen #border-overlay {
-                    width: calc(100dvh - 30px); height: calc(100vw - 30px);
-                    top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); transform-origin: center center;
-                }
-
-                body.map-is-fullscreen #info-sidebar { width: 94vw; height: 94vh; max-height: 94vh; }
-                body.map-is-fullscreen #close-modal { top: 40px; right: 20px; }
-                
-                body.map-is-fullscreen #sidebar-content-area { display: flex; flex-direction: column; overflow: hidden; padding: 60px 20px 20px 20px; }
-                .modal-image-col { width: 100%; flex-shrink: 0; display: flex; justify-content: center; padding-bottom: 20px; }
-                .modal-image-col img { width: 75%; height: auto; max-height: 40vh; object-fit: contain; border-radius: 4px; }
-                .modal-text-col { width: 100%; flex: 1; overflow-y: auto; padding-bottom: 20px; padding-right: 5px; }
-                #sidebar-title { font-size: 2rem; margin-top: 0; }
-                #sidebar-cat { font-size: 1rem; }
-                #sidebar-desc { font-size: 1.1rem; }
-            }
-
-            /* === LANDSCAPE ORIENTATION === */
-            @media (orientation: landscape) {
-                body.map-is-fullscreen #info-sidebar { width: 96vw; height: 92vh; }
-                body.map-is-fullscreen #sidebar-content-area { display: flex; flex-direction: row; padding: 20px; gap: 30px; overflow: hidden; }
-                .modal-image-col { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-                .modal-image-col img { max-width: 92%; max-height: 92%; object-fit: contain; border-radius: 4px; }
-                .modal-text-col { flex: 1; height: 100%; overflow-y: auto; padding-right: 15px; padding-top: 40px; padding-bottom: 20px; max-width: 500px; margin: 0 auto; }
-                #sidebar-title { font-size: 2.2rem; margin-top: 0; }
-                #sidebar-cat { font-size: 1rem; }
-                #sidebar-desc { font-size: 1.1rem; }
-            }
-        }
-
-        /* Expand Button */
-        .custom-fs-btn {
-            background: var(--accent-red); color: #ffffff; width: 34px; height: 34px;
-            cursor: pointer; border: 2px solid rgba(0,0,0,0.2); border-radius: 4px;
-            background-clip: padding-box; font-size: 1.2rem; display: flex;
-            justify-content: center; align-items: center; margin-top: 10px !important; 
-            margin-left: 10px !important; transition: all 0.3s ease; line-height: 1; padding: 0;
-        }
-        .custom-fs-btn:hover { background: #a30000; }
+        .cart-footer { border-top: 1px solid #333; padding-top: 1.5rem; flex-shrink: 0; }
+        .cart-total { font-size: 1.8rem; text-align: right; margin-bottom: 1.5rem; font-family: 'Spectral', serif; color: var(--accent-red); }
 
         /* Footer */
         footer { background: #000000; color: #ffffff; padding: 4rem 2rem; text-align: center; border-top: 1px solid #222; }
@@ -348,11 +333,8 @@
             </a>
         </div>
         
-        <div class="mobile-controls">
-            <a href="cart.html" id="mobile-cart-toggle" class="mobile-cart-btn">Cart (<span id="mobile-cart-count">0</span>)</a>
-            <div class="mobile-menu-toggle" id="mobile-toggle">
-                <span></span><span></span><span></span>
-            </div>
+        <div class="mobile-menu-toggle" id="mobile-toggle">
+            <span></span><span></span><span></span>
         </div>
 
         <nav>
@@ -369,56 +351,75 @@
                 </li>
                 <li><a href="portfolio.html">Portfolio</a></li>
                 <li><a href="shop.html">Shop</a></li>
-                <li><a href="events.html">Events</a></li>
                 <li><a href="uk-folklore-map.html" class="active-page">Folklore Map</a></li>
                 <li><a href="journal.html">Journal</a></li>
                 <li><a href="wholesale.html">Wholesale</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.html" id="cart-toggle">Cart (<span id="cart-count">0</span>)</a></li>
+                
+                <!-- EXIT WHOLESALE BUTTON -->
+                <li id="wholesale-logout-item" style="display: none;">
+                    <a href="#" id="wholesale-logout-btn" style="color: var(--accent-red); border-bottom: 1px solid var(--accent-red);">Exit Wholesale</a>
+                </li>
+
+                <li><a href="#" id="cart-toggle">Cart (0)</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Dynamic Wholesale Banner -->
-        <div class="wholesale-banner" id="wholesale-banner" style="display: none;">
-            <span>Wholesale Account Active: Prices are 60% of standard retail. Minimum spend £75.</span>
-            <button id="wholesale-logout-btn" class="exit-wholesale-btn" style="display: none;">Exit Wholesale</button>
+        <div class="game-header">
+            <h1>Wirdston-in-the-Wold</h1>
+            <p>Hover over a location on the village map and click to explore.</p>
         </div>
 
-        <div class="map-header">
-            <h1>The Folklore Map</h1>
-        </div>
+        <div id="game-stage">
+            <!-- Stage 1: Base Map -->
+            <img id="base-map" src="images/Game/wirdston-in-the-wold-map-1.jpg" alt="Wirdston-in-the-Wold Village Map">
 
-        <!-- Integrated Map Container -->
-        <div class="map-wrapper">
-            <div id="app-container">
-                <!-- Mobile overlay required to bypass browser security for fullscreen -->
-                <div id="mobile-enter-overlay">
-                    <button class="enter-map-btn" onclick="forceMobileMapStart()">Enter Interactive Map</button>
+            <!-- Stage 2: Hoverable Village Shop Highlight -->
+            <img id="hotspot-village-shop"
+                 class="map-hotspot"
+                 data-location="villageShop"
+                 src="images/Game/the-village-shop-highlight.png"
+                 alt="Godfrey's Village Shop"
+                 title="Godfrey's Village Shop">
+
+            <!-- Stage 3: Location Description Popup -->
+            <div id="location-popup">
+                <div class="popup-placeholder-circle"></div>
+                <p id="popup-description"></p>
+                <div class="popup-choices">
+                    <button class="game-choice-btn" id="popup-yes-btn">Yes</button>
+                    <button class="game-choice-btn" id="popup-no-btn">No</button>
                 </div>
-                
-                <div id="border-overlay"></div>
-                <div id="map"></div>
-            
-                <div id="info-sidebar">
-                    <div id="close-modal">&times;</div>
-                    <div id="empty-state">Click a marker on the map to view details.</div>
-                    
-                    <div class="modal-content" id="sidebar-content-area" style="display: none;">
-                        <div class="modal-image-col">
-                            <img id="sidebar-img" src="" alt="Location Media">
-                        </div>
-                        <div class="modal-text-col">
-                            <h2 id="sidebar-title"></h2>
-                            <div id="sidebar-cat"></div>
-                            <div id="sidebar-desc"></div>
-                        </div>
-                    </div>
+            </div>
+
+            <!-- Stage 4: Character Dialogue Screen -->
+            <div id="dialogue-screen">
+                <div class="dialogue-portrait-col">
+                    <img id="dialogue-portrait" src="" alt="Character Portrait">
+                </div>
+                <div class="dialogue-text-col">
+                    <div id="dialogue-speech"></div>
+                    <div id="dialogue-options"></div>
                 </div>
             </div>
         </div>
     </main>
+
+    <!-- Slide-Out Shopping Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 id="cart-title">Your Cart</h2>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items-container" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total" id="cart-total">Total: £0.00</div>
+            <p style="text-align: center; color: #888; font-size: 0.9rem;">Checkout is completed securely via the Shop.</p>
+            <a href="shop.html" style="display: block; background: var(--accent-red); color: #fff; padding: 1rem; text-align: center; text-decoration: none; text-transform: uppercase; font-weight: bold; margin-top: 1rem;">Go to Shop</a>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
@@ -437,23 +438,13 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="pins.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
     <script>
-        let toggleFullscreenGlobal = null;
-        
-        function forceMobileMapStart() {
-            if (toggleFullscreenGlobal) {
-                toggleFullscreenGlobal();
-            }
-        }
-
-        document.addEventListener("DOMContentLoaded", async () => {
+        document.addEventListener("DOMContentLoaded", () => {
             
             // ==========================================
-            // UI SCRIPTS: Header, Nav
+            // UI SCRIPTS: Header, Nav, and Cart Logic
             // ==========================================
+
             const header = document.getElementById('main-header');
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 50) {
@@ -474,232 +465,185 @@
                 });
             }
 
-            // ==========================================
-            // MAP LOGIC
-            // ==========================================
-            const map = L.map('map', { 
-                crs: L.CRS.Simple, 
-                minZoom: -4, 
-                maxZoom: 5, 
-                zoomSnap: 0,
-                attributionControl: false 
-            });
+            const isWholesale = sessionStorage.getItem('wholesaleAuthenticated') === 'true';
+            const cartKey = isWholesale ? 'folkloreWholesaleCart' : 'folkloreCart';
             
-            const mapWidth = 2400;
-            const mapHeight = 1352; 
-            const bounds = [[0, 0], [mapHeight, mapWidth]];
+            if (isWholesale) {
+                const cartHeaderTitle = document.getElementById('cart-title');
+                if (cartHeaderTitle) cartHeaderTitle.textContent = 'Wholesale Cart';
+            }
 
-            L.imageOverlay('norfolk-map.svg', bounds).addTo(map);
-            map.setMaxBounds(bounds);
+            // ==========================================
+            // WHOLESALE LOGOUT LOGIC
+            // ==========================================
+            const logoutItem = document.getElementById('wholesale-logout-item');
+            const logoutBtn = document.getElementById('wholesale-logout-btn');
 
-            // 1. Establish Layer Groups & Data Registries 
-            const customIcons = {
-                'Cryptid': L.icon({ iconUrl: 'cryptid-marker.svg', iconSize: [32, 42], iconAnchor: [16, 42] }),
-                'Haunting': L.icon({ iconUrl: 'ghost-marker.svg', iconSize: [32, 42], iconAnchor: [16, 42] }),
-                'UFO': L.icon({ iconUrl: 'ufo-marker.svg', iconSize: [32, 42], iconAnchor: [16, 42] })
+            if (isWholesale && logoutItem && logoutBtn) {
+                logoutItem.style.display = 'block';
+                
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sessionStorage.removeItem('wholesaleAuthenticated');
+                    alert("You have exited Wholesale Mode. Returning to the standard retail shop.");
+                    window.location.href = 'shop.html';
+                });
+            }
+
+            let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+            cart.forEach(item => { if(!item.quantity) item.quantity = 1; });
+            
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartToggle = document.getElementById('cart-toggle');
+            const closeCartBtn = document.getElementById('close-cart');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+
+            const openCart = () => { cartSidebar.classList.add('open'); cartOverlay.classList.add('active'); };
+            const closeCartSidebar = () => { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('active'); };
+
+            cartToggle.addEventListener('click', (e) => { e.preventDefault(); openCart(); });
+            closeCartBtn.addEventListener('click', closeCartSidebar);
+            cartOverlay.addEventListener('click', closeCartSidebar);
+
+            window.updateQuantity = function(index, delta) {
+                cart[index].quantity += delta;
+                if (cart[index].quantity <= 0) cart.splice(index, 1);
+                localStorage.setItem(cartKey, JSON.stringify(cart));
+                updateCartUI();
             };
 
-            const pinLayerGroup = L.layerGroup().addTo(map);
-            const townsLayerGroup = L.layerGroup().addTo(map);
-            const semanticTowns = [];
+            window.removeFromCart = function(index) { 
+                cart.splice(index, 1); 
+                localStorage.setItem(cartKey, JSON.stringify(cart)); 
+                updateCartUI(); 
+            };
 
-            // 2. Helper Functions to draw the markers
-            function populateSidebar(data) {
-                document.getElementById('info-sidebar').classList.add('modal-active');
-                document.getElementById('sidebar-content-area').style.display = 'flex';
-                document.getElementById('empty-state').style.display = 'none';
+            const updateCartUI = () => {
+                cartItemsContainer.innerHTML = '';
+                let itemsTotal = 0;
+                let cartItemCount = 0;
                 
-                const imgEl = document.getElementById('sidebar-img');
-                if(data.image) {
-                    imgEl.src = data.image;
-                    imgEl.style.display = 'block';
-                } else {
-                    imgEl.style.display = 'none';
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `<p style="color: #777; font-style: italic;">Your ${isWholesale ? 'wholesale ' : ''}cart is currently empty.</p>`;
+                    cartTotalElement.textContent = 'Total: £0.00';
+                    cartToggle.textContent = 'Cart (0)';
+                    return;
                 }
-                
-                const titleEl = document.getElementById('sidebar-title');
-                titleEl.innerText = data.title;
-                titleEl.style.display = 'block';
-                
-                const catEl = document.getElementById('sidebar-cat');
-                catEl.innerText = data.category;
-                catEl.style.display = 'block';
-                
-                const descEl = document.getElementById('sidebar-desc');
-                descEl.innerText = data.desc;
-                descEl.style.display = 'block';
-            }
 
-            function clearSidebar() {
-                document.getElementById('info-sidebar').classList.remove('modal-active');
-                document.getElementById('sidebar-content-area').style.display = 'none';
-                document.getElementById('empty-state').style.display = 'block';
-            }
+                cart.forEach((item, index) => {
+                    const qty = item.quantity || 1;
+                    const itemTotalCost = item.price * qty;
+                    itemsTotal += itemTotalCost;
+                    cartItemCount += qty;
 
-            function renderPin(data, index) {
-                const selectedIcon = customIcons[data.category];
-                const markerOptions = selectedIcon ? { icon: selectedIcon } : {};
-                const marker = L.marker([data.lat, data.lng], markerOptions).addTo(pinLayerGroup);
-                
-                marker.on('click', function(e) {
-                    L.DomEvent.stopPropagation(e);
-                    populateSidebar(data);
+                    cartItemsContainer.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-title">
+                                ${item.title} <br>
+                                <span style="font-size:0.8rem; color:#888; font-weight:normal;">£${item.price.toFixed(2)} each</span>
+                            </div>
+                            <div class="cart-qty-controls">
+                                <button onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${qty}</span>
+                                <button onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            <div class="cart-item-total">£${itemTotalCost.toFixed(2)}</div>
+                            <button class="remove-btn" onclick="removeFromCart(${index})" title="Remove item">&times;</button>
+                        </div>
+                    `;
                 });
+                cartTotalElement.textContent = `Total: £${itemsTotal.toFixed(2)}`;
+                cartToggle.textContent = `Cart (${cartItemCount})`;
+            };
+
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    const currentKey = typeof cartKey !== 'undefined' ? cartKey : 'folkloreCart';
+                    cart = JSON.parse(localStorage.getItem(currentKey)) || [];
+                    cart.forEach(item => { if(!item.quantity) item.quantity = 1; });
+                    updateCartUI();
+                }
+            });
+            updateCartUI();
+
+
+            // ==========================================
+            // INTERACTIVE GAME LOGIC
+            // ==========================================
+            const gameLocations = {
+                villageShop: {
+                    description: "The bell above Godfrey's Village Shop is silent, though a dim lantern flickers behind the dusty glass. Shelves of jars, twine, and curious village sundries line the dark interior. Do you want to enter the shop?",
+                    characterImage: "images/Game/the-shopkeeper-1.jpg",
+                    characterAlt: "The Shopkeeper",
+                    dialogue: "Ah, a visitor in Wirdston-in-the-Wold! It's not often we get a new face through the door this late in the afternoon. Mind the floorboards by the counter—they've been creaking since the last storm. Now, what can old Godfrey do for you?",
+                    options: [
+                        "I'm just looking around the village. What can you tell me about this place?",
+                        "Have you noticed anything strange happening around the square lately?",
+                        "I should be going. Perhaps I'll come back later."
+                    ]
+                }
+            };
+
+            let activeLocationKey = null;
+
+            const locationPopup = document.getElementById('location-popup');
+            const popupDescription = document.getElementById('popup-description');
+            const popupYesBtn = document.getElementById('popup-yes-btn');
+            const popupNoBtn = document.getElementById('popup-no-btn');
+
+            const dialogueScreen = document.getElementById('dialogue-screen');
+            const dialoguePortrait = document.getElementById('dialogue-portrait');
+            const dialogueSpeech = document.getElementById('dialogue-speech');
+            const dialogueOptions = document.getElementById('dialogue-options');
+
+            function openLocationPopup(locationKey) {
+                const data = gameLocations[locationKey];
+                if (!data) return;
+
+                activeLocationKey = locationKey;
+                popupDescription.textContent = data.description;
+                locationPopup.classList.add('active');
             }
 
-            function renderTown(data, index) {
-                const iconHtml = `<div class="town-label"><span class="town-dot"></span>${data.title}</div>`;
-                const textIcon = L.divIcon({ html: iconHtml, className: '', iconSize: null, iconAnchor: [4, 12] });
-                
-                const marker = L.marker([data.lat, data.lng], { icon: textIcon, zIndexOffset: -50 });
-                
-                marker.on('click', function(e) {
-                    L.DomEvent.stopPropagation(e);
-                    populateSidebar(data);
+            function openDialogueScreen() {
+                const data = gameLocations[activeLocationKey];
+                if (!data) return;
+
+                locationPopup.classList.remove('active');
+                dialoguePortrait.src = data.characterImage;
+                dialoguePortrait.alt = data.characterAlt;
+                dialogueSpeech.textContent = data.dialogue;
+
+                dialogueOptions.innerHTML = '';
+                data.options.forEach(optionText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'dialogue-option-btn';
+                    btn.textContent = optionText;
+                    btn.addEventListener('click', returnToMap);
+                    dialogueOptions.appendChild(btn);
                 });
-                
-                const requiredZoom = (data.minZoom !== undefined && data.minZoom !== null) ? Number(data.minZoom) : -4;
-                semanticTowns.push({ marker: marker, minZoom: requiredZoom });
+
+                dialogueScreen.classList.add('active');
             }
 
-            // 3. Populate Markers from pins.js
-            const pinCollection = (typeof savedPins !== 'undefined') ? savedPins : [];
-            pinCollection.forEach((pin, index) => { 
-                renderPin(pin, index); 
-            });
+            function returnToMap() {
+                locationPopup.classList.remove('active');
+                dialogueScreen.classList.remove('active');
+                activeLocationKey = null;
+            }
 
-            const townRegistry = (typeof savedTowns !== 'undefined') ? savedTowns : [];
-            townRegistry.forEach((town, index) => {
-                renderTown(town, index);
-            });
-
-            // 4. Calculate relative baseline zoom tiers
-            const uniqueZooms = [...new Set(semanticTowns.map(t => t.minZoom))].sort((a, b) => a - b);
-
-            function updateSemanticZoom() {
-                const currentZoom = map.getZoom();
-                const baseZoom = map.getMinZoom(); 
-                const zoomStepsIn = currentZoom - baseZoom;
-                
-                semanticTowns.forEach(item => {
-                    const tierIndex = uniqueZooms.indexOf(item.minZoom);
-                    const requiredSteps = tierIndex === 0 ? 0 : (tierIndex - 0.5);
-
-                    if (zoomStepsIn >= requiredSteps) {
-                        if (!townsLayerGroup.hasLayer(item.marker)) {
-                            townsLayerGroup.addLayer(item.marker);
-                        }
-                    } else {
-                        if (townsLayerGroup.hasLayer(item.marker)) {
-                            townsLayerGroup.removeLayer(item.marker);
-                        }
-                    }
+            // Attach click listeners to all map hotspots
+            document.querySelectorAll('.map-hotspot').forEach(hotspot => {
+                hotspot.addEventListener('click', () => {
+                    openLocationPopup(hotspot.dataset.location);
                 });
-            }
-
-            function fitAndLockZoom() {
-                map.setMinZoom(-4); 
-                map.fitBounds(bounds, { padding: [0, 0], animate: false }); 
-                const perfectlyFittedZoom = map.getZoom();
-                map.setMinZoom(perfectlyFittedZoom);
-                updateSemanticZoom();
-            }
-
-            // 5. Initial view alignment
-            fitAndLockZoom();
-
-            const resizeObserver = new ResizeObserver(() => {
-                map.invalidateSize(); 
-                fitAndLockZoom();
-            });
-            resizeObserver.observe(document.getElementById('app-container'));
-            
-            // --- FULL SCREEN & ORIENTATION CONTROL ---
-            let isFullscreen = false;
-
-            L.Control.FullscreenButton = L.Control.extend({
-                onAdd: function(map) {
-                    const btn = L.DomUtil.create('button', 'custom-fs-btn');
-                    btn.innerHTML = '⛶'; 
-                    btn.title = 'View map in full screen';
-                    
-                    L.DomEvent.disableClickPropagation(btn); 
-                    
-                    btn.onclick = function(e) {
-                        e.preventDefault();
-                        toggleFullscreen();
-                    };
-                    return btn;
-                }
             });
 
-            new L.Control.FullscreenButton({ position: 'topleft' }).addTo(map);
-
-            function toggleFullscreen() {
-                const body = document.body;
-                const btn = document.querySelector('.custom-fs-btn');
-                const docEl = document.documentElement; 
-
-                if (!isFullscreen) {
-                    // ENTER FULLSCREEN
-                    body.classList.add('map-is-fullscreen');
-                    btn.innerHTML = '✕'; 
-                    isFullscreen = true;
-                    
-                    const requestFS = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
-                    
-                    if (requestFS) {
-                        requestFS.call(docEl).then(() => {
-                            if (screen.orientation && screen.orientation.lock) {
-                                screen.orientation.lock('landscape').catch(e => console.log("Orientation lock bypassed by device"));
-                            }
-                        }).catch(err => console.log("Fullscreen request failed:", err));
-                    }
-                    
-                    window.scrollTo(0, 1);
-                    setTimeout(() => window.scrollTo(0, 1), 100);
-
-                } else {
-                    // EXIT FULLSCREEN
-                    body.classList.remove('map-is-fullscreen');
-                    btn.innerHTML = '⛶'; 
-                    isFullscreen = false;
-                    
-                    clearSidebar();
-                    
-                    if (screen.orientation && screen.orientation.unlock) {
-                        screen.orientation.unlock();
-                    }
-
-                    const exitFS = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
-                    if (document.fullscreenElement || document.webkitFullscreenElement) {
-                        if (exitFS) exitFS.call(document).catch(err => console.log(err));
-                    }
-                }
-                
-                setTimeout(() => {
-                    map.invalidateSize();
-                    fitAndLockZoom();
-                }, 300);
-            }
-
-            toggleFullscreenGlobal = toggleFullscreen;
-
-            document.addEventListener('fullscreenchange', () => {
-                if (!document.fullscreenElement && !document.webkitFullscreenElement && isFullscreen) {
-                    toggleFullscreen(); 
-                }
-            });
-
-            // Set up Map Listeners
-            map.on('zoomend', updateSemanticZoom);
-            document.getElementById('close-modal').addEventListener('click', clearSidebar);
-            map.on('click', clearSidebar);
+            popupYesBtn.addEventListener('click', openDialogueScreen);
+            popupNoBtn.addEventListener('click', returnToMap);
         });
     </script>
-
-    <!-- GLOBAL CART COMPONENT SCRIPT -->
-    <script src="global-cart.js"></script>
-    
 </body>
 </html>
