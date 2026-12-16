@@ -130,14 +130,13 @@
             opacity: 1;
         }
 
-        /* Godfrey's Village Shop position (tweak these 3 values if slightly off) */
+       /* Godfrey's Village Shop position */
         #hotspot-village-shop {
-            top: 3%;
-            left: 38.5%;
+            top: 3.9%;
+            left: 36.8%;
             width: 21.5%;
             height: auto;
         }
-
         /* Stage 3: Location Description Popup */
         #location-popup {
             display: none;
@@ -201,16 +200,16 @@
         #dialogue-screen {
             display: none;
             position: absolute;
-            inset: 0;
+            inset: 5%;
             background: #000000;
             border: 1px solid #333333;
-            padding: 1.5rem;
+            padding: 1.25rem;
             box-sizing: border-box;
             z-index: 30;
-            gap: 1.75rem;
+            gap: 1.5rem;
             align-items: stretch;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
         }
-
         #dialogue-screen.active {
             display: flex;
         }
@@ -251,9 +250,8 @@
         #dialogue-options {
             display: flex;
             flex-direction: column;
-            gap: 0.9rem;
-            border-top: 1px solid #222222;
-            padding-top: 1.25rem;
+            gap: 0.75rem;
+            padding-top: 1rem;
         }
 
         .dialogue-option-btn {
@@ -267,6 +265,11 @@
             padding: 0;
             cursor: pointer;
             transition: color 0.2s ease;
+        }
+
+        .dialogue-option-btn + .dialogue-option-btn {
+            border-top: 1px solid var(--accent-red);
+            padding-top: 0.75rem;
         }
 
         .dialogue-option-btn:hover {
