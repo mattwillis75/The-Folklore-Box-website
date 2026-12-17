@@ -125,7 +125,7 @@
             width: 100%;
             height: 100%;
             z-index: 5;
-            pointer-events: none;
+            pointer-events: auto;
             mix-blend-mode: multiply;
         }
 
@@ -140,6 +140,7 @@
         .map-hotspot:hover {
             fill-opacity: 1;
         }
+
         /* Stage 3: Location Description Popup */
         #location-popup {
             display: none;
@@ -213,6 +214,7 @@
             align-items: stretch;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
         }
+
         #dialogue-screen.active {
             display: flex;
         }
@@ -232,6 +234,13 @@
             display: block;
         }
 
+        .portrait-placeholder {
+            width: 140px;
+            height: 140px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+        }
+
         .dialogue-text-col {
             flex: 1;
             display: flex;
@@ -240,6 +249,22 @@
             text-align: left;
             padding: 0.5rem 0.5rem 0.5rem 0;
             overflow-y: auto;
+        }
+
+        #dialogue-notice {
+            display: none;
+            color: var(--accent-red);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #222222;
+        }
+
+        #dialogue-notice.active {
+            display: block;
         }
 
         #dialogue-speech {
@@ -277,6 +302,95 @@
 
         .dialogue-option-btn:hover {
             color: var(--accent-red);
+        }
+
+        /* Inventory Bar Below Map */
+        #inventory-bar {
+            width: 100%;
+            max-width: 720px;
+            margin: 1.25rem auto 0;
+            background: #0a0a0a;
+            border: 1px solid #2b2b2b;
+            padding: 1rem 1.25rem;
+            box-sizing: border-box;
+        }
+
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .inventory-label {
+            font-family: 'Spectral', serif;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        #reset-game-btn {
+            background: none;
+            border: none;
+            color: #777777;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+
+        #reset-game-btn:hover {
+            color: var(--accent-red);
+        }
+
+        #inventory-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+            min-height: 36px;
+        }
+
+        .inventory-empty {
+            color: #666666;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .inventory-item-btn {
+            background: #141414;
+            border: 1px solid #3a3a3a;
+            color: #ffffff;
+            font-family: 'Spectral', serif;
+            font-size: 0.92rem;
+            padding: 0.4rem 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .inventory-item-btn:hover,
+        .inventory-item-btn.selected {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        #inventory-inspect {
+            display: none;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #222222;
+            font-family: 'Spectral', serif;
+            font-size: 0.9rem;
+            color: #cccccc;
+            font-style: italic;
+        }
+
+        #inventory-inspect.active {
+            display: block;
         }
 
         @media (max-width: 600px) {
@@ -387,283 +501,15 @@
                          class="map-hotspot"
                          data-location="villageShop"
                          points="426,58 417,86 410,103 418,111 418,146 413,162 385,228 388,256 399,272 405,284 408,317 413,341 449,343 473,318 491,323 502,341 536,339 556,338 559,272 579,260 586,226 579,177 557,121 519,117 518,110 531,104 526,92 516,73 507,55">
-                    <title>godfreys-village-shop</title>
+                    <title>Godfrey's Village Shop</title>
                 </polygon>
                 <polygon id="hotspot-the-sundered-stone"
                          class="map-hotspot"
                          data-location="theSunderedStone"
                          points="232,160 260,189 284,219 310,260 319,281 321,314 347,330 352,364 344,374 326,366 326,388 321,399 292,421 249,455 234,464 181,492 157,483 132,478 62,460 63,376 65,359 88,290 99,258 102,237 153,207">
-                    <title>the-sundered-stone</title>
+                    <title>The Sundered Stone</title>
                 </polygon>
                 <polygon id="hotspot-the-village-square"
                          class="map-hotspot"
                          data-location="theVillageSquare"
-                         points="640,522 615,554 581,571 531,594 457,603 383,593 346,576 317,527 295,477 294,451 308,421 367,377 415,356 447,348 458,329 482,318 497,328 508,347 535,353 583,367 614,386 638,409 644,430 647,464 650,496">
-                    <title>the-village-square</title>
-                </polygon>
-</svg>
-
-            <!-- Stage 3: Location Description Popup -->
-            <div id="location-popup">
-                <div class="popup-placeholder-circle"></div>
-                <p id="popup-description"></p>
-                <div class="popup-choices">
-                    <button class="game-choice-btn" id="popup-yes-btn">Yes</button>
-                    <button class="game-choice-btn" id="popup-no-btn">No</button>
-                </div>
-            </div>
-
-            <!-- Stage 4: Character Dialogue Screen -->
-            <div id="dialogue-screen">
-                <div class="dialogue-portrait-col">
-                    <img id="dialogue-portrait" src="" alt="Character Portrait">
-                </div>
-                <div class="dialogue-text-col">
-                    <div id="dialogue-speech"></div>
-                    <div id="dialogue-options"></div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Slide-Out Shopping Cart -->
-    <div class="cart-overlay" id="cart-overlay"></div>
-    <div class="cart-sidebar" id="cart-sidebar">
-        <div class="cart-header">
-            <h2 id="cart-title">Your Cart</h2>
-            <span class="close-cart" id="close-cart">&times;</span>
-        </div>
-        <div class="cart-items-container" id="cart-items"></div>
-        <div class="cart-footer">
-            <div class="cart-total" id="cart-total">Total: £0.00</div>
-            <p style="text-align: center; color: #888; font-size: 0.9rem;">Checkout is completed securely via the Shop.</p>
-            <a href="shop.html" style="display: block; background: var(--accent-red); color: #fff; padding: 1rem; text-align: center; text-decoration: none; text-transform: uppercase; font-weight: bold; margin-top: 1rem;">Go to Shop</a>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="social-links">
-            <a href="https://instagram.com/the_folklore_box" target="_blank">Instagram: @the_folklore_box</a> | 
-            <a href="https://facebook.com/thefolklorebox" target="_blank">Facebook: @thefolklorebox</a>
-        </div>
-        <div style="margin-bottom: 2rem;">
-            <a href="shop.html">Shop</a>
-            <a href="wholesale.html">Wholesale Enquiries</a>
-            <a href="contact.html">Contact</a>
-        </div>
-        <p style="font-size: 0.8rem; color: #555; font-family: 'Lato', sans-serif;">
-            &copy; 2026 The Folklore Box by Matt Willis. All rights reserved.
-        </p>
-    </footer>
-
-    <!-- Scripts -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            
-            // ==========================================
-            // UI SCRIPTS: Header, Nav, and Cart Logic
-            // ==========================================
-
-            const header = document.getElementById('main-header');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    header.style.boxShadow = '0 2px 20px rgba(255, 0, 0, 0.1)';
-                    header.style.borderBottom = '1px solid var(--accent-red)';
-                } else {
-                    header.style.boxShadow = 'none';
-                    header.style.borderBottom = '1px solid #333333';
-                }
-            });
-
-            const mobileToggle = document.getElementById('mobile-toggle');
-            const navList = document.getElementById('nav-list');
-            if (mobileToggle && navList) {
-                mobileToggle.addEventListener('click', () => { 
-                    navList.classList.toggle('mobile-active'); 
-                    mobileToggle.classList.toggle('open');
-                });
-            }
-
-            const isWholesale = sessionStorage.getItem('wholesaleAuthenticated') === 'true';
-            const cartKey = isWholesale ? 'folkloreWholesaleCart' : 'folkloreCart';
-            
-            if (isWholesale) {
-                const cartHeaderTitle = document.getElementById('cart-title');
-                if (cartHeaderTitle) cartHeaderTitle.textContent = 'Wholesale Cart';
-            }
-
-            // ==========================================
-            // WHOLESALE LOGOUT LOGIC
-            // ==========================================
-            const logoutItem = document.getElementById('wholesale-logout-item');
-            const logoutBtn = document.getElementById('wholesale-logout-btn');
-
-            if (isWholesale && logoutItem && logoutBtn) {
-                logoutItem.style.display = 'block';
-                
-                logoutBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    sessionStorage.removeItem('wholesaleAuthenticated');
-                    alert("You have exited Wholesale Mode. Returning to the standard retail shop.");
-                    window.location.href = 'shop.html';
-                });
-            }
-
-            let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
-            cart.forEach(item => { if(!item.quantity) item.quantity = 1; });
-            
-            const cartSidebar = document.getElementById('cart-sidebar');
-            const cartOverlay = document.getElementById('cart-overlay');
-            const cartToggle = document.getElementById('cart-toggle');
-            const closeCartBtn = document.getElementById('close-cart');
-            const cartItemsContainer = document.getElementById('cart-items');
-            const cartTotalElement = document.getElementById('cart-total');
-
-            const openCart = () => { cartSidebar.classList.add('open'); cartOverlay.classList.add('active'); };
-            const closeCartSidebar = () => { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('active'); };
-
-            cartToggle.addEventListener('click', (e) => { e.preventDefault(); openCart(); });
-            closeCartBtn.addEventListener('click', closeCartSidebar);
-            cartOverlay.addEventListener('click', closeCartSidebar);
-
-            window.updateQuantity = function(index, delta) {
-                cart[index].quantity += delta;
-                if (cart[index].quantity <= 0) cart.splice(index, 1);
-                localStorage.setItem(cartKey, JSON.stringify(cart));
-                updateCartUI();
-            };
-
-            window.removeFromCart = function(index) { 
-                cart.splice(index, 1); 
-                localStorage.setItem(cartKey, JSON.stringify(cart)); 
-                updateCartUI(); 
-            };
-
-            const updateCartUI = () => {
-                cartItemsContainer.innerHTML = '';
-                let itemsTotal = 0;
-                let cartItemCount = 0;
-                
-                if (cart.length === 0) {
-                    cartItemsContainer.innerHTML = `<p style="color: #777; font-style: italic;">Your ${isWholesale ? 'wholesale ' : ''}cart is currently empty.</p>`;
-                    cartTotalElement.textContent = 'Total: £0.00';
-                    cartToggle.textContent = 'Cart (0)';
-                    return;
-                }
-
-                cart.forEach((item, index) => {
-                    const qty = item.quantity || 1;
-                    const itemTotalCost = item.price * qty;
-                    itemsTotal += itemTotalCost;
-                    cartItemCount += qty;
-
-                    cartItemsContainer.innerHTML += `
-                        <div class="cart-item">
-                            <div class="cart-item-title">
-                                ${item.title} <br>
-                                <span style="font-size:0.8rem; color:#888; font-weight:normal;">£${item.price.toFixed(2)} each</span>
-                            </div>
-                            <div class="cart-qty-controls">
-                                <button onclick="updateQuantity(${index}, -1)">-</button>
-                                <span>${qty}</span>
-                                <button onclick="updateQuantity(${index}, 1)">+</button>
-                            </div>
-                            <div class="cart-item-total">£${itemTotalCost.toFixed(2)}</div>
-                            <button class="remove-btn" onclick="removeFromCart(${index})" title="Remove item">&times;</button>
-                        </div>
-                    `;
-                });
-                cartTotalElement.textContent = `Total: £${itemsTotal.toFixed(2)}`;
-                cartToggle.textContent = `Cart (${cartItemCount})`;
-            };
-
-            window.addEventListener('pageshow', (event) => {
-                if (event.persisted) {
-                    const currentKey = typeof cartKey !== 'undefined' ? cartKey : 'folkloreCart';
-                    cart = JSON.parse(localStorage.getItem(currentKey)) || [];
-                    cart.forEach(item => { if(!item.quantity) item.quantity = 1; });
-                    updateCartUI();
-                }
-            });
-            updateCartUI();
-
-
-            // ==========================================
-            // INTERACTIVE GAME LOGIC
-            // ==========================================
-            const gameLocations = {
-                villageShop: {
-                    description: "The bell above Godfrey's Village Shop is silent, though a dim lantern flickers behind the dusty glass. Shelves of jars, twine, and curious village sundries line the dark interior. Do you want to enter the shop?",
-                    characterImage: "images/Game/the-shopkeeper-1.jpg",
-                    characterAlt: "The Shopkeeper",
-                    dialogue: "Ah, a visitor in Wirdston-in-the-Wold! It's not often we get a new face through the door this late in the afternoon. Mind the floorboards by the counter—they've been creaking since the last storm. Now, what can old Godfrey do for you?",
-                    options: [
-                        "I'm just looking around the village. What can you tell me about this place?",
-                        "Have you noticed anything strange happening around the square lately?",
-                        "I should be going. Perhaps I'll come back later."
-                    ]
-                }
-            };
-
-            let activeLocationKey = null;
-
-            const locationPopup = document.getElementById('location-popup');
-            const popupDescription = document.getElementById('popup-description');
-            const popupYesBtn = document.getElementById('popup-yes-btn');
-            const popupNoBtn = document.getElementById('popup-no-btn');
-
-            const dialogueScreen = document.getElementById('dialogue-screen');
-            const dialoguePortrait = document.getElementById('dialogue-portrait');
-            const dialogueSpeech = document.getElementById('dialogue-speech');
-            const dialogueOptions = document.getElementById('dialogue-options');
-
-            function openLocationPopup(locationKey) {
-                const data = gameLocations[locationKey];
-                if (!data) return;
-
-                activeLocationKey = locationKey;
-                popupDescription.textContent = data.description;
-                locationPopup.classList.add('active');
-            }
-
-            function openDialogueScreen() {
-                const data = gameLocations[activeLocationKey];
-                if (!data) return;
-
-                locationPopup.classList.remove('active');
-                dialoguePortrait.src = data.characterImage;
-                dialoguePortrait.alt = data.characterAlt;
-                dialogueSpeech.textContent = data.dialogue;
-
-                dialogueOptions.innerHTML = '';
-                data.options.forEach(optionText => {
-                    const btn = document.createElement('button');
-                    btn.className = 'dialogue-option-btn';
-                    btn.textContent = optionText;
-                    btn.addEventListener('click', returnToMap);
-                    dialogueOptions.appendChild(btn);
-                });
-
-                dialogueScreen.classList.add('active');
-            }
-
-            function returnToMap() {
-                locationPopup.classList.remove('active');
-                dialogueScreen.classList.remove('active');
-                activeLocationKey = null;
-            }
-
-            // Attach click listeners to all map hotspots
-            document.querySelectorAll('.map-hotspot').forEach(hotspot => {
-                hotspot.addEventListener('click', () => {
-                    openLocationPopup(hotspot.dataset.location);
-                });
-            });
-
-            popupYesBtn.addEventListener('click', openDialogueScreen);
-            popupNoBtn.addEventListener('click', returnToMap);
-        });
-    </script>
-</body>
-</html>
+                         points="640,522 615,554 581,571 531,594 457,603 383,593 346,576 317,527 295,477 294,451 308,421 367,377 415,356 447,348 458,329 482,318 497,328 508,347 535,353 583,367 614,386 638,
