@@ -72,9 +72,9 @@
 
         /* --- INTERACTIVE GAME STYLES --- */
         main {
-            padding-top: 120px;
+            padding-top: 105px;
             padding-bottom: 4rem;
-            min-height: calc(100vh - 120px);
+            min-height: calc(100vh - 105px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -86,12 +86,12 @@
 
         .game-header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
         }
 
         .game-header h1 {
             font-size: 3rem;
-            margin-bottom: 0.5rem;
+            margin: 0 0 0.4rem;
         }
 
         .game-header p {
@@ -109,6 +109,7 @@
             margin: 0 auto;
             background: #000000;
             user-select: none;
+            -webkit-user-select: none;
             isolation: isolate;
         }
 
@@ -116,6 +117,7 @@
             display: block;
             width: 100%;
             height: auto;
+            pointer-events: none;
         }
 
         /* Stage 2: SVG Multiply Location Overlays */
@@ -125,19 +127,20 @@
             width: 100%;
             height: 100%;
             z-index: 5;
-            pointer-events: auto;
+            pointer-events: none;
             mix-blend-mode: multiply;
         }
 
         .map-hotspot {
             fill: var(--accent-red);
             fill-opacity: 0;
-            cursor: pointer;
             pointer-events: all;
+            cursor: pointer;
             transition: fill-opacity 0.2s ease;
         }
 
-        .map-hotspot:hover {
+        .map-hotspot:hover,
+        .map-hotspot.is-hovered {
             fill-opacity: 1;
         }
 
@@ -512,4 +515,776 @@
                 <polygon id="hotspot-the-village-square"
                          class="map-hotspot"
                          data-location="theVillageSquare"
-                         points="640,522 615,554 581,571 531,594 457,603 383,593 346,576 317,527 295,477 294,451 308,421 367,377 415,356 447,348 458,329 482,318 497,328 508,347 535,353 583,367 614,386 638,
+                         points="640,522 615,554 581,571 531,594 457,603 383,593 346,576 317,527 295,477 294,451 308,421 367,377 415,356 447,348 458,329 482,318 497,328 508,347 535,353 583,367 614,386 638,409 644,430 647,464 650,496">
+                    <title>The Village Square</title>
+                </polygon>
+                <polygon id="hotspot-the-village-well"
+                         class="map-hotspot"
+                         data-location="theVillageWell"
+                         points="670,554 710,548 746,558 766,580 768,615 755,646 726,664 685,665 654,648 644,618 646,582">
+                    <title>The Village Well</title>
+                </polygon>
+            </svg>
+
+            <!-- Stage 3: Location Description Popup -->
+            <div id="location-popup">
+                <div class="popup-placeholder-circle"></div>
+                <p id="popup-description"></p>
+                <div class="popup-choices" id="popup-choices"></div>
+            </div>
+
+            <!-- Stage 4: Character Dialogue Screen -->
+            <div id="dialogue-screen">
+                <div class="dialogue-portrait-col">
+                    <img id="dialogue-portrait" src="" alt="Character Portrait">
+                    <div id="dialogue-portrait-placeholder" class="portrait-placeholder" style="display:none;"></div>
+                </div>
+                <div class="dialogue-text-col">
+                    <div>
+                        <div id="dialogue-notice"></div>
+                        <div id="dialogue-speech"></div>
+                    </div>
+                    <div id="dialogue-options"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Player Inventory Bar -->
+        <div id="inventory-bar">
+            <div class="inventory-header">
+                <span class="inventory-label">Inventory</span>
+                <button type="button" id="reset-game-btn">Reset Progress</button>
+            </div>
+            <div id="inventory-slots"></div>
+            <div id="inventory-inspect"></div>
+        </div>
+    </main>
+
+    <!-- Slide-Out Shopping Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 id="cart-title">Your Cart</h2>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items-container" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total" id="cart-total">Total: £0.00</div>
+            <p style="text-align: center; color: #888; font-size: 0.9rem;">Checkout is completed securely via the Shop.</p>
+            <a href="shop.html" style="display: block; background: var(--accent-red); color: #fff; padding: 1rem; text-align: center; text-decoration: none; text-transform: uppercase; font-weight: bold; margin-top: 1rem;">Go to Shop</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com/the_folklore_box" target="_blank">Instagram: @the_folklore_box</a> | 
+            <a href="https://facebook.com/thefolklorebox" target="_blank">Facebook: @thefolklorebox</a>
+        </div>
+        <div style="margin-bottom: 2rem;">
+            <a href="shop.html">Shop</a>
+            <a href="wholesale.html">Wholesale Enquiries</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <p style="font-size: 0.8rem; color: #555; font-family: 'Lato', sans-serif;">
+            &copy; 2026 The Folklore Box by Matt Willis. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- Header, Nav & Cart Script (Isolated from Game Script) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const header = document.getElementById('main-header');
+                if (header) {
+                    window.addEventListener('scroll', () => {
+                        if (window.scrollY > 50) {
+                            header.style.boxShadow = '0 2px 20px rgba(255, 0, 0, 0.1)';
+                            header.style.borderBottom = '1px solid var(--accent-red)';
+                        } else {
+                            header.style.boxShadow = 'none';
+                            header.style.borderBottom = '1px solid #333333';
+                        }
+                    });
+                }
+
+                const mobileToggle = document.getElementById('mobile-toggle');
+                const navList = document.getElementById('nav-list');
+                if (mobileToggle && navList) {
+                    mobileToggle.addEventListener('click', () => { 
+                        navList.classList.toggle('mobile-active'); 
+                        mobileToggle.classList.toggle('open');
+                    });
+                }
+
+                const isWholesale = sessionStorage.getItem('wholesaleAuthenticated') === 'true';
+                const cartKey = isWholesale ? 'folkloreWholesaleCart' : 'folkloreCart';
+                
+                if (isWholesale) {
+                    const cartHeaderTitle = document.getElementById('cart-title');
+                    if (cartHeaderTitle) cartHeaderTitle.textContent = 'Wholesale Cart';
+                }
+
+                const logoutItem = document.getElementById('wholesale-logout-item');
+                const logoutBtn = document.getElementById('wholesale-logout-btn');
+
+                if (isWholesale && logoutItem && logoutBtn) {
+                    logoutItem.style.display = 'block';
+                    logoutBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        sessionStorage.removeItem('wholesaleAuthenticated');
+                        alert("You have exited Wholesale Mode. Returning to the standard retail shop.");
+                        window.location.href = 'shop.html';
+                    });
+                }
+
+                let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+                cart.forEach(item => { if (!item.quantity) item.quantity = 1; });
+                
+                const cartSidebar = document.getElementById('cart-sidebar');
+                const cartOverlay = document.getElementById('cart-overlay');
+                const cartToggle = document.getElementById('cart-toggle');
+                const closeCartBtn = document.getElementById('close-cart');
+                const cartItemsContainer = document.getElementById('cart-items');
+                const cartTotalElement = document.getElementById('cart-total');
+
+                const openCart = () => { cartSidebar.classList.add('open'); cartOverlay.classList.add('active'); };
+                const closeCartSidebar = () => { cartSidebar.classList.remove('open'); cartOverlay.classList.remove('active'); };
+
+                if (cartToggle) cartToggle.addEventListener('click', (e) => { e.preventDefault(); openCart(); });
+                if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartSidebar);
+                if (cartOverlay) cartOverlay.addEventListener('click', closeCartSidebar);
+
+                window.updateQuantity = function(index, delta) {
+                    cart[index].quantity += delta;
+                    if (cart[index].quantity <= 0) cart.splice(index, 1);
+                    localStorage.setItem(cartKey, JSON.stringify(cart));
+                    updateCartUI();
+                };
+
+                window.removeFromCart = function(index) { 
+                    cart.splice(index, 1); 
+                    localStorage.setItem(cartKey, JSON.stringify(cart)); 
+                    updateCartUI(); 
+                };
+
+                const updateCartUI = () => {
+                    if (!cartItemsContainer || !cartTotalElement || !cartToggle) return;
+                    cartItemsContainer.innerHTML = '';
+                    let itemsTotal = 0;
+                    let cartItemCount = 0;
+                    
+                    if (cart.length === 0) {
+                        cartItemsContainer.innerHTML = `<p style="color: #777; font-style: italic;">Your ${isWholesale ? 'wholesale ' : ''}cart is currently empty.</p>`;
+                        cartTotalElement.textContent = 'Total: £0.00';
+                        cartToggle.textContent = 'Cart (0)';
+                        return;
+                    }
+
+                    cart.forEach((item, index) => {
+                        const qty = item.quantity || 1;
+                        const itemTotalCost = item.price * qty;
+                        itemsTotal += itemTotalCost;
+                        cartItemCount += qty;
+
+                        cartItemsContainer.innerHTML += `
+                            <div class="cart-item">
+                                <div class="cart-item-title">
+                                    ${item.title} <br>
+                                    <span style="font-size:0.8rem; color:#888; font-weight:normal;">£${item.price.toFixed(2)} each</span>
+                                </div>
+                                <div class="cart-qty-controls">
+                                    <button onclick="updateQuantity(${index}, -1)">-</button>
+                                    <span>${qty}</span>
+                                    <button onclick="updateQuantity(${index}, 1)">+</button>
+                                </div>
+                                <div class="cart-item-total">£${itemTotalCost.toFixed(2)}</div>
+                                <button class="remove-btn" onclick="removeFromCart(${index})" title="Remove item">&times;</button>
+                            </div>
+                        `;
+                    });
+                    cartTotalElement.textContent = `Total: £${itemsTotal.toFixed(2)}`;
+                    cartToggle.textContent = `Cart (${cartItemCount})`;
+                };
+
+                window.addEventListener('pageshow', (event) => {
+                    if (event.persisted) {
+                        cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+                        cart.forEach(item => { if (!item.quantity) item.quantity = 1; });
+                        updateCartUI();
+                    }
+                });
+                updateCartUI();
+            } catch (err) {
+                console.warn('Header/Cart init warning:', err);
+            }
+        });
+    </script>
+
+    <!-- Interactive Game Script (Standalone & Safari-Safe) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // 1. Inventory Items Catalog
+            const itemCatalog = {
+                brassLantern: {
+                    name: "Brass Lantern",
+                    desc: "Godfrey's old storm lantern. Still warm, with a steady flame behind the smoked glass."
+                },
+                wellKey: {
+                    name: "Iron Well Key",
+                    desc: "A heavy, rust-pitted key from the landlord of The Sundered Stone."
+                },
+                carvedCharm: {
+                    name: "Spiral Stone Charm",
+                    desc: "A cold slate disc pulled from the village well, etched with an ancient spiral."
+                }
+            };
+
+            // 2. Locations, Locks & Branching Dialogue Nodes
+            const gameLocations = {
+                villageShop: {
+                    name: "Godfrey's Village Shop",
+                    startsUnlocked: true,
+                    description: "The bell above Godfrey's Village Shop is silent, though a dim lantern flickers behind the dusty glass. Shelves of jars, twine, and curious village sundries line the dark interior. Do you want to enter the shop?",
+                    characterImage: "images/Game/the-shopkeeper-1.jpg",
+                    characterAlt: "Godfrey the Shopkeeper",
+                    entryNodes: [
+                        { requiresFlag: "mysterySolved", node: "afterSolved" },
+                        { requiresFlag: "metGodfrey", node: "returning" },
+                        { node: "intro" }
+                    ],
+                    nodes: {
+                        intro: {
+                            speech: "Ah, a visitor in Wirdston-in-the-Wold! It's not often we get a new face through the door this late in the afternoon. Mind the floorboards by the counter—they've been creaking since the last storm. Now, what can old Godfrey do for you?",
+                            options: [
+                                {
+                                    text: "Have you noticed anything strange happening around the square lately?",
+                                    setFlag: "metGodfrey",
+                                    unlockLocation: "theSunderedStone",
+                                    notice: "Location unlocked: The Sundered Stone",
+                                    nextNode: "stoneRumour"
+                                },
+                                {
+                                    text: "It's getting dark out there. Do you have a spare lantern I could borrow?",
+                                    hideIfItem: "brassLantern",
+                                    hideIfFlag: "gaveLanternAway",
+                                    setFlag: "metGodfrey",
+                                    giveItem: "brassLantern",
+                                    notice: "Received: Brass Lantern",
+                                    nextNode: "giveLantern"
+                                },
+                                {
+                                    text: "I should be going. Perhaps I'll come back later.",
+                                    setFlag: "metGodfrey"
+                                }
+                            ]
+                        },
+                        returning: {
+                            speech: "Back again so soon? The wind's picking up out on the square. What else can I help you with?",
+                            options: [
+                                {
+                                    text: "Tell me again about the tavern across the square.",
+                                    unlockLocation: "theSunderedStone",
+                                    nextNode: "stoneRumour"
+                                },
+                                {
+                                    text: "Could I borrow that brass lantern of yours?",
+                                    hideIfItem: "brassLantern",
+                                    hideIfFlag: "gaveLanternAway",
+                                    giveItem: "brassLantern",
+                                    notice: "Received: Brass Lantern",
+                                    nextNode: "giveLantern"
+                                },
+                                {
+                                    text: "I'll head back out to the square."
+                                }
+                            ]
+                        },
+                        stoneRumour: {
+                            speech: "The standing stone in the middle of the Village Square has been humming since dusk. Folks are jumpy—even the landlord over at The Sundered Stone bolted his shutters. Tell him old Godfrey sent you and he'll let you in.",
+                            options: [
+                                {
+                                    text: "Could I borrow a lantern before I head over there?",
+                                    hideIfItem: "brassLantern",
+                                    hideIfFlag: "gaveLanternAway",
+                                    giveItem: "brassLantern",
+                                    notice: "Received: Brass Lantern",
+                                    nextNode: "giveLantern"
+                                },
+                                {
+                                    text: "Thank you, Godfrey. I'll go speak to the landlord."
+                                }
+                            ]
+                        },
+                        giveLantern: {
+                            speech: "Take this brass lantern from under the counter. The landlord's been grumbling that his cellar lamp died—he'll be glad of a proper flame if you call in at The Sundered Stone.",
+                            options: [
+                                {
+                                    text: "Have you noticed anything else strange around the square?",
+                                    hideIfFlag: "unlockedTavernHint",
+                                    setFlag: "unlockedTavernHint",
+                                    unlockLocation: "theSunderedStone",
+                                    notice: "Location unlocked: The Sundered Stone",
+                                    nextNode: "stoneRumour"
+                                },
+                                {
+                                    text: "Much obliged, Godfrey. I'll be on my way."
+                                }
+                            ]
+                        },
+                        afterSolved: {
+                            speech: "Well I'll be—the humming stopped the moment you touched that stone. Wirdston-in-the-Wold owes you a quiet night's sleep, traveller.",
+                            options: [
+                                { text: "Glad I could help. Farewell, Godfrey." }
+                            ]
+                        }
+                    }
+                },
+
+                theSunderedStone: {
+                    name: "The Sundered Stone",
+                    startsUnlocked: false,
+                    lockedDescription: "The shutters of The Sundered Stone are drawn tight and the heavy oak door is bolted from within. Perhaps someone else in the village knows how to get the landlord to answer.",
+                    description: "You rap twice on the oak door and mention Godfrey's name. A heavy iron bolt slides back and warm hearthlight spills onto the cobbles. Do you step inside?",
+                    characterImage: null,
+                    characterAlt: "The Landlord",
+                    entryNodes: [
+                        { requiresFlag: "mysterySolved", node: "afterSolved" },
+                        { requiresFlag: "gaveLanternAway", node: "afterTrade" },
+                        { node: "intro" }
+                    ],
+                    nodes: {
+                        intro: {
+                            speech: "Shut the door sharpish—there's a queer chill coming off the wold tonight. My cellar lamp's gone dead and I'll not step down there in the dark. What brings you to The Sundered Stone?",
+                            options: [
+                                {
+                                    text: "Godfrey lent me this brass lantern—you can have it.",
+                                    requiresItem: "brassLantern",
+                                    removeItem: "brassLantern",
+                                    setFlag: "gaveLanternAway",
+                                    giveItem: "wellKey",
+                                    unlockLocation: "theVillageWell",
+                                    notice: "Received: Iron Well Key • Unlocked: The Village Well",
+                                    nextNode: "tradeDone"
+                                },
+                                {
+                                    text: "I'll come back once I've found a light for you."
+                                }
+                            ]
+                        },
+                        tradeDone: {
+                            speech: "Bless you, friend, that's a fine flame. Take this old iron key in return—it opens the grate on the Village Well. Something slipped down there last winter, and the standing stone hasn't rested since.",
+                            options: [
+                                { text: "I'll check the Village Well right away." }
+                            ]
+                        },
+                        afterTrade: {
+                            speech: "The lantern's burning bright down in the cellar. Have you tried that iron key on the Village Well yet?",
+                            options: [
+                                { text: "Heading out to the well now." }
+                            ]
+                        },
+                        afterSolved: {
+                            speech: "Whatever you did out there worked—even the glasses stopped rattling on the shelf. Drinks are on the house next time you pass through.",
+                            options: [
+                                { text: "Thank you, landlord. Goodnight." }
+                            ]
+                        }
+                    }
+                },
+
+                theVillageWell: {
+                    name: "The Village Well",
+                    startsUnlocked: false,
+                    lockedDescription: "A rusted iron grate is padlocked tightly across the mouth of the stone well. You'll need a key to lift it.",
+                    description: "Cold mist drifts up through the iron grate of the Village Well. With the landlord's iron key in your pocket, do you unlock the padlock and look inside?",
+                    characterImage: null,
+                    characterAlt: "The Village Well",
+                    entryNodes: [
+                        { requiresFlag: "foundCharm", node: "emptyWell" },
+                        { node: "unlockWell" }
+                    ],
+                    nodes: {
+                        unlockWell: {
+                            speech: "The rusted padlock snaps open with a dull crack. Just beneath the rim, wedged between two mossy stones, glints a dark disc of slate carved with a tight spiral.",
+                            options: [
+                                {
+                                    text: "Take the Spiral Stone Charm.",
+                                    removeItem: "wellKey",
+                                    giveItem: "carvedCharm",
+                                    setFlag: "foundCharm",
+                                    notice: "Received: Spiral Stone Charm",
+                                    nextNode: "tookCharm"
+                                },
+                                {
+                                    text: "Leave it alone for now."
+                                }
+                            ]
+                        },
+                        tookCharm: {
+                            speech: "The slate disc hums faintly in your palm—the exact same low vibration pulsing from the standing stone in the Village Square.",
+                            options: [
+                                { text: "Return to the village map." }
+                            ]
+                        },
+                        emptyWell: {
+                            speech: "Nothing remains inside the well now save dark water and damp moss.",
+                            options: [
+                                { text: "Step back to the map." }
+                            ]
+                        }
+                    }
+                },
+
+                theVillageSquare: {
+                    name: "The Village Square",
+                    startsUnlocked: true,
+                    description: "A ring of worn paving stones encircles the weathered megalith at the heart of Wirdston-in-the-Wold. A faint, low hum vibrates through the cobbles beneath your boots. Do you inspect the standing stone closely?",
+                    characterImage: null,
+                    characterAlt: "The Village Square",
+                    entryNodes: [
+                        { requiresFlag: "mysterySolved", node: "calmed" },
+                        { node: "examine" }
+                    ],
+                    nodes: {
+                        examine: {
+                            speech: "Moss clings to the cold granite. At chest height, a small circular hollow has been worn smoothly into the rock—as though a carved charm once sat neatly inside it.",
+                            options: [
+                                {
+                                    text: "Press the Spiral Stone Charm into the hollow.",
+                                    requiresItem: "carvedCharm",
+                                    removeItem: "carvedCharm",
+                                    setFlag: "mysterySolved",
+                                    notice: "The village mystery is solved!",
+                                    nextNode: "solved"
+                                },
+                                {
+                                    text: "Step back to the village map."
+                                }
+                            ]
+                        },
+                        solved: {
+                            speech: "The slate disc clicks flush into the granite. At once the low hum fades, the wind drops across the wold, and the lantern light in the surrounding cottages glows steadier than before.",
+                            options: [
+                                { text: "Return to Wirdston-in-the-Wold." }
+                            ]
+                        },
+                        calmed: {
+                            speech: "The Spiral Stone Charm rests securely inside the hollow. The ancient stone stands silent and still in the centre of the square.",
+                            options: [
+                                { text: "Return to the map." }
+                            ]
+                        }
+                    }
+                }
+            };
+
+            // 3. Player State Helpers
+            let gameState = createInitialState();
+            let activeLocationKey = null;
+            let selectedInspectItem = null;
+
+            function createInitialState() {
+                const unlocked = {};
+                Object.keys(gameLocations).forEach(key => {
+                    unlocked[key] = Boolean(gameLocations[key].startsUnlocked);
+                });
+                return {
+                    inventory: [],
+                    flags: {},
+                    unlockedLocations: unlocked
+                };
+            }
+
+            function hasItem(itemId) {
+                return gameState.inventory.includes(itemId);
+            }
+
+            function addItem(itemId) {
+                if (itemCatalog[itemId] && !hasItem(itemId)) {
+                    gameState.inventory.push(itemId);
+                    renderInventory();
+                }
+            }
+
+            function removeItem(itemId) {
+                gameState.inventory = gameState.inventory.filter(id => id !== itemId);
+                if (selectedInspectItem === itemId) selectedInspectItem = null;
+                renderInventory();
+            }
+
+            // 4. DOM References
+            const gameStage = document.getElementById('game-stage');
+            const baseMap = document.getElementById('base-map');
+            const locationPopup = document.getElementById('location-popup');
+            const popupDescription = document.getElementById('popup-description');
+            const popupChoices = document.getElementById('popup-choices');
+
+            const dialogueScreen = document.getElementById('dialogue-screen');
+            const dialoguePortrait = document.getElementById('dialogue-portrait');
+            const dialoguePlaceholder = document.getElementById('dialogue-portrait-placeholder');
+            const dialogueNotice = document.getElementById('dialogue-notice');
+            const dialogueSpeech = document.getElementById('dialogue-speech');
+            const dialogueOptions = document.getElementById('dialogue-options');
+
+            const inventorySlots = document.getElementById('inventory-slots');
+            const inventoryInspect = document.getElementById('inventory-inspect');
+            const resetGameBtn = document.getElementById('reset-game-btn');
+
+            // Prevent clicks inside popups from bubbling back to the map stage
+            locationPopup.addEventListener('click', (e) => e.stopPropagation());
+            dialogueScreen.addEventListener('click', (e) => e.stopPropagation());
+
+            // 5. Point-in-Polygon Geometry (Makes Safari Hover & Clicks Bulletproof)
+            function parsePolygonPoints(pointsStr) {
+                if (!pointsStr) return [];
+                return pointsStr
+                    .trim()
+                    .split(/\s+/)
+                    .map(pair => {
+                        const parts = pair.split(',');
+                        return { x: parseFloat(parts[0]), y: parseFloat(parts[1]) };
+                    })
+                    .filter(pt => !Number.isNaN(pt.x) && !Number.isNaN(pt.y));
+            }
+
+            function isPointInPolygon(x, y, polygon) {
+                let inside = false;
+                for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+                    const xi = polygon[i].x, yi = polygon[i].y;
+                    const xj = polygon[j].x, yj = polygon[j].y;
+                    const intersect = ((yi > y) !== (yj > y)) &&
+                        (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi);
+                    if (intersect) inside = !inside;
+                }
+                return inside;
+            }
+
+            const hotspots = Array.from(document.querySelectorAll('.map-hotspot')).map(el => ({
+                el,
+                key: el.getAttribute('data-location'),
+                points: parsePolygonPoints(el.getAttribute('points'))
+            }));
+
+            function getStageCoords(e) {
+                const rect = baseMap.getBoundingClientRect();
+                if (!rect.width || !rect.height) return null;
+                return {
+                    x: ((e.clientX - rect.left) / rect.width) * 1000,
+                    y: ((e.clientY - rect.top) / rect.height) * 1000
+                };
+            }
+
+            function findHotspotAtPoint(x, y) {
+                for (let i = hotspots.length - 1; i >= 0; i--) {
+                    if (isPointInPolygon(x, y, hotspots[i].points)) {
+                        return hotspots[i];
+                    }
+                }
+                return null;
+            }
+
+            function isOverlayOpen() {
+                return locationPopup.classList.contains('active') || dialogueScreen.classList.contains('active');
+            }
+
+            function clearHoverHighlights() {
+                hotspots.forEach(h => h.el.classList.remove('is-hovered'));
+                gameStage.style.cursor = 'default';
+            }
+
+            gameStage.addEventListener('mousemove', (e) => {
+                if (isOverlayOpen()) {
+                    clearHoverHighlights();
+                    return;
+                }
+                const coords = getStageCoords(e);
+                const hit = coords ? findHotspotAtPoint(coords.x, coords.y) : null;
+                hotspots.forEach(h => h.el.classList.toggle('is-hovered', h === hit));
+                gameStage.style.cursor = hit ? 'pointer' : 'default';
+            });
+
+            gameStage.addEventListener('mouseleave', clearHoverHighlights);
+
+            gameStage.addEventListener('click', (e) => {
+                if (isOverlayOpen()) return;
+                const coords = getStageCoords(e);
+                const hit = coords ? findHotspotAtPoint(coords.x, coords.y) : null;
+                if (hit && hit.key) {
+                    clearHoverHighlights();
+                    openLocationPopup(hit.key);
+                }
+            });
+
+            // 6. Render Inventory Bar
+            function renderInventory() {
+                inventorySlots.innerHTML = '';
+
+                if (gameState.inventory.length === 0) {
+                    inventorySlots.innerHTML = '<span class="inventory-empty">You are not carrying anything yet.</span>';
+                    inventoryInspect.classList.remove('active');
+                    inventoryInspect.textContent = '';
+                    return;
+                }
+
+                gameState.inventory.forEach(itemId => {
+                    const item = itemCatalog[itemId];
+                    if (!item) return;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'inventory-item-btn' + (selectedInspectItem === itemId ? ' selected' : '');
+                    btn.textContent = item.name;
+                    btn.addEventListener('click', () => {
+                        if (selectedInspectItem === itemId) {
+                            selectedInspectItem = null;
+                            inventoryInspect.classList.remove('active');
+                        } else {
+                            selectedInspectItem = itemId;
+                            inventoryInspect.textContent = item.desc;
+                            inventoryInspect.classList.add('active');
+                        }
+                        renderInventory();
+                    });
+                    inventorySlots.appendChild(btn);
+                });
+            }
+
+            // 7. Stage 3: Location Popup (Handles Locked vs Unlocked)
+            function openLocationPopup(locationKey) {
+                const data = gameLocations[locationKey];
+                if (!data) return;
+
+                activeLocationKey = locationKey;
+                popupChoices.innerHTML = '';
+
+                const isUnlocked = Boolean(gameState.unlockedLocations[locationKey]);
+
+                if (!isUnlocked) {
+                    popupDescription.textContent = data.lockedDescription || "This location is currently locked.";
+                    const backBtn = document.createElement('button');
+                    backBtn.type = 'button';
+                    backBtn.className = 'game-choice-btn';
+                    backBtn.textContent = 'Return to Map';
+                    backBtn.addEventListener('click', returnToMap);
+                    popupChoices.appendChild(backBtn);
+                } else {
+                    popupDescription.textContent = data.description;
+
+                    const yesBtn = document.createElement('button');
+                    yesBtn.type = 'button';
+                    yesBtn.className = 'game-choice-btn';
+                    yesBtn.textContent = 'Yes';
+                    yesBtn.addEventListener('click', openDialogueScreen);
+
+                    const noBtn = document.createElement('button');
+                    noBtn.type = 'button';
+                    noBtn.className = 'game-choice-btn';
+                    noBtn.textContent = 'No';
+                    noBtn.addEventListener('click', returnToMap);
+
+                    popupChoices.appendChild(yesBtn);
+                    popupChoices.appendChild(noBtn);
+                }
+
+                locationPopup.classList.add('active');
+            }
+
+            // 8. Stage 4: Branching Dialogue Screen
+            function pickEntryNode(locationData) {
+                for (const rule of locationData.entryNodes) {
+                    if (rule.requiresFlag && !gameState.flags[rule.requiresFlag]) continue;
+                    if (rule.requiresItem && !hasItem(rule.requiresItem)) continue;
+                    return rule.node;
+                }
+                return Object.keys(locationData.nodes)[0];
+            }
+
+            function openDialogueScreen() {
+                const data = gameLocations[activeLocationKey];
+                if (!data) return;
+
+                locationPopup.classList.remove('active');
+
+                if (data.characterImage) {
+                    dialoguePortrait.src = data.characterImage;
+                    dialoguePortrait.alt = data.characterAlt || data.name;
+                    dialoguePortrait.style.display = 'block';
+                    dialoguePlaceholder.style.display = 'none';
+                } else {
+                    dialoguePortrait.style.display = 'none';
+                    dialoguePlaceholder.style.display = 'block';
+                }
+
+                const startNodeId = pickEntryNode(data);
+                renderDialogueNode(startNodeId, null);
+                dialogueScreen.classList.add('active');
+            }
+
+            function renderDialogueNode(nodeId, noticeText) {
+                const data = gameLocations[activeLocationKey];
+                const node = data && data.nodes[nodeId];
+                if (!node) {
+                    returnToMap();
+                    return;
+                }
+
+                if (noticeText) {
+                    dialogueNotice.textContent = noticeText;
+                    dialogueNotice.classList.add('active');
+                } else {
+                    dialogueNotice.textContent = '';
+                    dialogueNotice.classList.remove('active');
+                }
+
+                dialogueSpeech.textContent = node.speech;
+                dialogueOptions.innerHTML = '';
+
+                node.options.forEach(opt => {
+                    if (opt.requiresItem && !hasItem(opt.requiresItem)) return;
+                    if (opt.requiresFlag && !gameState.flags[opt.requiresFlag]) return;
+                    if (opt.hideIfItem && hasItem(opt.hideIfItem)) return;
+                    if (opt.hideIfFlag && gameState.flags[opt.hideIfFlag]) return;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'dialogue-option-btn';
+                    btn.textContent = opt.text;
+
+                    btn.addEventListener('click', () => {
+                        if (opt.setFlag) gameState.flags[opt.setFlag] = true;
+                        if (opt.removeItem) removeItem(opt.removeItem);
+                        if (opt.giveItem) addItem(opt.giveItem);
+                        if (opt.unlockLocation) gameState.unlockedLocations[opt.unlockLocation] = true;
+
+                        if (opt.nextNode) {
+                            renderDialogueNode(opt.nextNode, opt.notice || null);
+                        } else {
+                            returnToMap();
+                        }
+                    });
+
+                    dialogueOptions.appendChild(btn);
+                });
+            }
+
+            function returnToMap() {
+                locationPopup.classList.remove('active');
+                dialogueScreen.classList.remove('active');
+                dialogueNotice.classList.remove('active');
+                activeLocationKey = null;
+            }
+
+            resetGameBtn.addEventListener('click', () => {
+                gameState = createInitialState();
+                selectedInspectItem = null;
+                returnToMap();
+                renderInventory();
+            });
+
+            renderInventory();
+        });
+    </script>
+</body>
+</html>
