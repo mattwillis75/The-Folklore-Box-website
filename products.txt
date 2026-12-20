@@ -1328,7 +1328,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Winter Solstice – A4 Art Print - Stone Circle - Folklore - The Folklore Box
 Main Image: images/print-a4-winter-solstice-art-1.jpg
 Images: images/print-a4-winter-solstice-art-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Printsﬁﬁ
 Size: Standard
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -1352,7 +1352,6 @@ Seasonal or year-round contemplative décor
 Those who find beauty in winter, stone, and silence
 
 Details
-Title: Winter Solstice
 Size: A4 (21 x 29.7 cm / 8.3 x 11.7 inches)
 Printed on350gsm Silk Card
 Unframed
