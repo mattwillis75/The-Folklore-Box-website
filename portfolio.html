@@ -6,10 +6,10 @@
     <title>British Folklore & Myth Illustration Portfolio | The Folklore Box</title>
     <meta name="description" content="Explore the illustration portfolio of Matt Willis. Discover atmospheric, original artwork inspired by British folklore, Norfolk legends, and dark mythology.">
     
-    <!-- Google Fonts: Lato Light (300) and Spectral Regular (400) -->
+    <!-- Google Fonts: Lato Light/SemiBold and Spectral Regular/Italic/SemiBold Italic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;600&family=Spectral:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600&family=Spectral:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
     
     <!-- REQUIRED FOR CHECKOUT: EmailJS & PayPal SDKs -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -28,7 +28,7 @@
         ::-webkit-scrollbar-thumb { background: #333333; border-radius: 6px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--accent-red); }
         
-        body { font-family: var(--font-body); font-weight: 300; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; line-height: 1.6; overflow-x: hidden;  }
+        body { font-family: var(--font-body); font-weight: 300; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; line-height: 1.6; overflow-x: hidden; }
         h1, h2, h3, h4, h5, h6 { font-family: 'Spectral', serif; font-weight: 400; color: #ffffff; }
 
         /* --- Fixed Header --- */
@@ -76,28 +76,49 @@
         /* --- PORTFOLIO GALLERY LAYOUT --- */
         main { padding-top: 85px; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
 
-        .portfolio-header { text-align: center; padding: 1rem; flex-shrink: 0; }
-        .portfolio-header h1 { font-size: 2.2rem; margin: 0; }
+        .portfolio-header { text-align: center; padding: 1rem 1rem 0.5rem; flex-shrink: 0; }
+        .portfolio-header h1 { font-size: 2rem; margin: 0; letter-spacing: 0.5px; }
 
-        .viewer-container { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 0 2rem; position: relative; }
+        /* Viewer Section (Side-by-Side Layout) */
+        .viewer-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 1rem 3rem 1rem 12rem; position: relative; box-sizing: border-box; }
 
-        #main-viewer { max-width: 100%; max-height: calc(100% - 70px); object-fit: contain; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #222; transition: opacity 0.4s ease, transform 0.4s ease; }
+        .viewer-content { display: flex; align-items: flex-start; justify-content: center; gap: 3.5rem; max-width: 1200px; width: 100%; height: 100%; max-height: 62vh; }
 
-        .artwork-title { font-family: 'Spectral', serif; font-size: 1.4rem; margin-top: 1rem; margin-bottom: 0.5rem; color: #ddd; text-align: center; letter-spacing: 1px; transition: opacity 0.4s ease; height: 40px; }
+        .viewer-image-col { flex: 1 1 50%; height: 100%; display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
+
+        #main-viewer { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #222; transition: opacity 0.4s ease, transform 0.4s ease; opacity: 0; }
+
+        /* Right Side Details Panel */
+        .artwork-details { flex: 1 1 50%; max-width: 480px; text-align: left; padding-top: 0.5rem; transition: opacity 0.4s ease; opacity: 0; }
+
+        .artwork-title { font-family: 'Spectral', serif; font-style: italic; font-weight: 600; font-size: 2.3rem; line-height: 1.2; color: #ffffff; margin: 0 0 1.2rem 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent-red); display: inline-block; }
+
+        .artwork-media { font-family: var(--font-body); font-size: 1.05rem; font-weight: 400; color: #e0e0e0; margin: 0 0 0.8rem 0; }
+
+        .artwork-client { font-family: var(--font-body); font-size: 1.05rem; font-weight: 400; color: #e0e0e0; margin: 0 0 1.4rem 0; }
+
+        .artwork-description { font-family: var(--font-body); font-size: 1rem; font-weight: 300; color: #cccccc; line-height: 1.65; margin: 0; }
 
         /* --- Commission Roundel --- */
         .commission-roundel { position: absolute; left: 3rem; top: 50%; transform: translateY(-50%); width: 120px; height: 120px; background-color: var(--accent-red); color: #fff; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--font-body); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; line-height: 1.4; padding: 1.5rem; box-sizing: border-box; box-shadow: 0 10px 30px rgba(204,0,0,0.4); z-index: 50; transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
         .commission-roundel:hover { transform: translateY(-50%) scale(1.08); background-color: #e60000; box-shadow: 0 10px 40px rgba(204,0,0,0.7); }
 
-        @media (max-width: 900px) {
-            .commission-roundel { position: relative; top: auto; left: auto; transform: none; width: 100%; height: auto; border-radius: 3px; font-size: 0.85rem; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 4px 15px rgba(204,0,0,0.3); }
+        @media (max-width: 950px) {
+            main { height: auto; min-height: 100vh; }
+            .viewer-container { flex-direction: column; padding: 1rem 1.5rem 2rem; }
+            .viewer-content { flex-direction: column; align-items: center; max-height: none; gap: 1.5rem; }
+            .viewer-image-col { justify-content: center; width: 100%; height: auto; }
+            #main-viewer { max-height: 55vh; }
+            .artwork-details { width: 100%; max-width: 600px; text-align: center; padding-top: 0; }
+            .artwork-title { font-size: 1.8rem; }
+            .commission-roundel { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: 320px; height: auto; border-radius: 3px; font-size: 0.85rem; padding: 0.9rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(204,0,0,0.3); }
             .commission-roundel:hover { transform: translateY(-2px); background-color: #e60000; }
         }
 
         /* Thumbnails Carousel Section */
         .carousel-wrapper { flex-shrink: 0; position: relative; padding: 1.5rem 0; width: 100%; overflow: hidden; display: flex; align-items: center; background: linear-gradient(to bottom, transparent, #0a0a0a); border-top: 1px solid #111; }
         .carousel-track { display: flex; align-items: center; gap: 1.5rem; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform; padding: 0 50vw; }
-        .thumb-wrapper { position: relative; width: 100px; height: 100px; flex-shrink: 0; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+        .thumb-wrapper { position: relative; width: 100px; height: 100px; flex-shrink: 0; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease; cursor: pointer; display: flex; justify-content: center; align-items: center; opacity: 0; }
         .thumb-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; border: 2px solid transparent; transition: border-color 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
 
         .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.8); color: #fff; border: 1px solid #444; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; z-index: 20; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; }
@@ -180,8 +201,17 @@
                 Commission an illustration
             </button>
 
-            <img id="main-viewer" src="" alt="Portfolio Artwork">
-            <div id="main-title" class="artwork-title"></div>
+            <div class="viewer-content">
+                <div class="viewer-image-col">
+                    <img id="main-viewer" src="" alt="Portfolio Artwork">
+                </div>
+                <div id="artwork-details" class="artwork-details">
+                    <h2 id="main-title" class="artwork-title"></h2>
+                    <p id="main-media" class="artwork-media"></p>
+                    <p id="main-client" class="artwork-client"></p>
+                    <p id="main-description" class="artwork-description"></p>
+                </div>
+            </div>
         </div>
 
         <!-- Thumbnails Carousel Section -->
@@ -231,36 +261,54 @@
         document.addEventListener("DOMContentLoaded", async () => {
             
             // --- PORTFOLIO GALLERY LOGIC ---
-            const portfolioItems = [
-                { src: './Portfolio-1.png', title: 'Cat People film poster' },
-                { src: './Portfolio-2.png', title: 'Reading from a forbidden tome' },
-                { src: './Portfolio-3.png', title: 'A night in Devil\'s hollow' },
-                { src: './Portfolio-4.png', title: 'Gathering the harvest' },
-                { src: './Portfolio-5.png', title: 'The gardener' },
-                { src: './Portfolio-6.png', title: 'The lantern man' },
-                { src: './Portfolio-7.png', title: 'Black Shuck leaping over Bungay church' },
-                { src: './Portfolio-8.png', title: 'Mari Lwyd' },
-                { src: './Portfolio-9.png', title: 'Night of the Demon film poster' },
-                { src: './Portfolio-10.png', title: 'The bower' },
-                { src: './Portfolio-11.png', title: 'Man-eating plant' },
-                { src: './Portfolio-12.png', title: 'Wirdston-in-the-Wold' },
-                { src: './Portfolio-13.png', title: 'Dragonhoard' },
-                { src: './Portfolio-14.png', title: 'Baba Yaga' },
-                { src: './Portfolio-15.png', title: 'The Fog film poster' },
-                { src: './Portfolio-16.png', title: 'Victorious' },
-                { src: './Portfolio-17.png', title: 'The procession' },
-                { src: './Portfolio-18.png', title: 'Imbolc' },
-                { src: './Portfolio-19.png', title: 'Hail Satan!' },
-                { src: './Portfolio-20.png', title: 'The Mushroomist' },
-                { src: './Portfolio-21.png', title: 'Green man with hagstone' }
-            ];
+            let portfolioItems = [];
+
+            // Fetch and parse portfolio.txt
+            async function loadPortfolioData() {
+                try {
+                    const response = await fetch('./portfolio.txt?v=' + Date.now());
+                    if (!response.ok) throw new Error('Could not load portfolio.txt');
+                    const text = await response.text();
+                    
+                    const blocks = text.split('---');
+                    blocks.forEach(block => {
+                        if (!block.trim()) return;
+                        let item = { src: '', title: '', media: '', client: '', description: '' };
+                        
+                        block.trim().split('\n').forEach(line => {
+                            const idx = line.indexOf(':');
+                            if (idx > -1) {
+                                const key = line.slice(0, idx).trim().toLowerCase();
+                                const val = line.slice(idx + 1).trim();
+                                if (key === 'image' || key === 'src') item.src = val;
+                                if (key === 'title') item.title = val;
+                                if (key === 'media') item.media = val;
+                                if (key === 'client' || key === 'clinet') item.client = val;
+                                if (key === 'description') item.description = val;
+                            }
+                        });
+                        
+                        if (item.src) portfolioItems.push(item);
+                    });
+                } catch (err) {
+                    console.error('Error loading portfolio.txt:', err);
+                }
+            }
+
+            await loadPortfolioData();
+            if (portfolioItems.length === 0) return;
 
             const track = document.getElementById('carousel-track');
             const mainViewer = document.getElementById('main-viewer');
+            const artworkDetails = document.getElementById('artwork-details');
             const mainTitle = document.getElementById('main-title');
+            const mainMedia = document.getElementById('main-media');
+            const mainClient = document.getElementById('main-client');
+            const mainDescription = document.getElementById('main-description');
             
             let currentIndex = Math.floor(Math.random() * portfolioItems.length);
             let thumbElements = [];
+            let hasAnimatedIn = false;
 
             portfolioItems.forEach((item, i) => {
                 const wrapper = document.createElement('div');
@@ -273,6 +321,74 @@
                 track.appendChild(wrapper);
                 thumbElements.push(wrapper);
             });
+
+            function centerTrack(instant = false) {
+                if (instant) track.style.transition = 'none';
+                const containerCenter = document.querySelector('.carousel-wrapper').offsetWidth / 2;
+                const itemCenter = thumbElements[currentIndex].offsetLeft + (thumbElements[currentIndex].offsetWidth / 2);
+                const translateX = containerCenter - itemCenter;
+                track.style.transform = `translateX(${translateX}px)`;
+                if (instant) {
+                    track.offsetHeight; // force reflow
+                    track.style.transition = '';
+                }
+            }
+
+            // Center-out entrance animation on initial load
+            function runEntranceAnimation() {
+                centerTrack(true);
+
+                // 1. Place all thumbnails at their starting positions (hidden & tucked toward the center)
+                thumbElements.forEach((el, i) => {
+                    const diff = i - currentIndex;
+                    const distance = Math.abs(diff);
+                    el.style.transition = 'none';
+                    el.style.opacity = '0';
+                    el.style.zIndex = 20 - distance;
+
+                    if (distance === 0) {
+                        el.style.transform = 'scale(0.6)';
+                        el.querySelector('img').style.borderColor = 'var(--accent-red)';
+                    } else {
+                        // Pull left items slightly right, and right items slightly left
+                        const pullX = diff < 0 ? 70 : -70;
+                        el.style.transform = `translateX(${pullX}px) scale(0.4)`;
+                        el.querySelector('img').style.borderColor = 'transparent';
+                    }
+                });
+
+                // Force browser reflow so starting state registers
+                track.offsetHeight;
+
+                // 2. Animate center image in first, then fan outward to left & right
+                thumbElements.forEach((el, i) => {
+                    const distance = Math.abs(i - currentIndex);
+                    const delay = distance === 0 ? 100 : 300 + (distance * 65);
+                    
+                    el.style.transition = `transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}ms, opacity 0.6s ease ${delay}ms, filter 0.6s ease ${delay}ms`;
+
+                    let scale = 1, opacity = 1, filter = 'grayscale(0)';
+                    if (distance === 0) {
+                        scale = 1.25; opacity = 1; filter = 'grayscale(0)';
+                    } else if (distance === 1) {
+                        scale = 0.9; opacity = 0.7; filter = 'grayscale(30%)';
+                    } else if (distance === 2) {
+                        scale = 0.7; opacity = 0.4; filter = 'grayscale(70%)';
+                    } else {
+                        scale = 0.5; opacity = 0.2; filter = 'grayscale(100%)';
+                    }
+
+                    el.style.transform = `translateX(0px) scale(${scale})`;
+                    el.style.opacity = opacity;
+                    el.style.filter = filter;
+                });
+
+                // 3. Clear entrance delays once finished so normal navigation is snappy
+                setTimeout(() => {
+                    thumbElements.forEach(el => { el.style.transition = ''; });
+                    hasAnimatedIn = true;
+                }, 1400);
+            }
 
             function updateCarouselUI() {
                 thumbElements.forEach((el, i) => {
@@ -300,57 +416,73 @@
                     el.style.zIndex = zIndex - distance;
                 });
 
-                const containerCenter = document.querySelector('.carousel-wrapper').offsetWidth / 2;
-                const itemCenter = thumbElements[currentIndex].offsetLeft + (thumbElements[currentIndex].offsetWidth / 2);
-                const translateX = containerCenter - itemCenter;
-                
-                track.style.transform = `translateX(${translateX}px)`;
+                centerTrack(false);
             }
 
-            // Image Preloading to solve the visual glitch
-            function selectItem(index) {
+            // Image Preloading & Details Update
+            function selectItem(index, isInitialLoad = false) {
                 if (index < 0) index = portfolioItems.length - 1;
                 if (index >= portfolioItems.length) index = 0;
                 
                 currentIndex = index;
+                const item = portfolioItems[currentIndex];
                 
                 // 1. Fade out the current elements
                 mainViewer.style.opacity = 0;
-                mainTitle.style.opacity = 0;
+                artworkDetails.style.opacity = 0;
                 mainViewer.style.transform = 'scale(0.98)';
                 
                 // 2. Pre-load the new image secretly in the background
                 const newImage = new Image();
-                newImage.src = portfolioItems[currentIndex].src;
+                newImage.src = item.src;
                 
+                const fadeDelay = isInitialLoad ? 50 : 400;
+
                 setTimeout(() => {
-                    mainTitle.textContent = portfolioItems[currentIndex].title;
-                    mainTitle.style.opacity = 1;
+                    mainTitle.textContent = item.title;
                     
-                    // 3. If the image is ready (from cache or fast network), display it
+                    mainMedia.textContent = item.media;
+                    mainMedia.style.display = item.media ? 'block' : 'none';
+                    
+                    mainClient.textContent = item.client;
+                    mainClient.style.display = item.client ? 'block' : 'none';
+                    
+                    mainDescription.textContent = item.description;
+                    mainDescription.style.display = item.description ? 'block' : 'none';
+                    
+                    artworkDetails.style.opacity = 1;
+                    
                     if (newImage.complete) {
                         mainViewer.src = newImage.src;
                         mainViewer.style.opacity = 1;
                         mainViewer.style.transform = 'scale(1)';
                     } else {
-                        // 4. If it's still downloading, wait until it finishes BEFORE fading it back in
                         newImage.onload = () => {
                             mainViewer.src = newImage.src;
                             mainViewer.style.opacity = 1;
                             mainViewer.style.transform = 'scale(1)';
                         };
                     }
-                }, 400);
+                }, fadeDelay);
 
-                updateCarouselUI();
+                if (isInitialLoad) {
+                    runEntranceAnimation();
+                } else {
+                    updateCarouselUI();
+                }
             }
 
             window.slideCarousel = function(direction) {
                 selectItem(currentIndex + direction);
             }
 
-            window.addEventListener('resize', updateCarouselUI);
-            setTimeout(() => selectItem(currentIndex), 50);
+            window.addEventListener('resize', () => {
+                if (hasAnimatedIn) updateCarouselUI();
+                else centerTrack(true);
+            });
+
+            // Kick off initial load
+            setTimeout(() => selectItem(currentIndex, true), 50);
 
             // --- COMMISSION MODAL & AJAX FORM LOGIC ---
             const commissionOverlay = document.getElementById('commission-overlay');
