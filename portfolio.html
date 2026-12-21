@@ -452,16 +452,20 @@
                     
                     artworkDetails.style.opacity = 1;
                     
-                    if (newImage.complete) {
-                        mainViewer.src = newImage.src;
+                    const displaySharpImage = (img) => {
+                        const dpr = window.devicePixelRatio || 1;
+                        mainViewer.style.maxWidth = `min(100%, 60vh, ${img.naturalWidth / dpr}px)`;
+                        mainViewer.style.maxHeight = `min(74vh, ${img.naturalHeight / dpr}px)`;
+
+                        mainViewer.src = img.src;
                         mainViewer.style.opacity = 1;
                         mainViewer.style.transform = 'scale(1)';
+                    };
+
+                    if (newImage.complete) {
+                        displaySharpImage(newImage);
                     } else {
-                        newImage.onload = () => {
-                            mainViewer.src = newImage.src;
-                            mainViewer.style.opacity = 1;
-                            mainViewer.style.transform = 'scale(1)';
-                        };
+                        newImage.onload = () => displaySharpImage(newImage);
                     }
                 }, fadeDelay);
 
