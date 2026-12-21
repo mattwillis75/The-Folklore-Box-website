@@ -1,0 +1,125 @@
+Image: ./Portfolio-1.png
+Title: Cat People film poster
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description for Cat People here.
+---
+Image: ./Portfolio-2.png
+Title: Reading from a forbidden tome
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-3.png
+Title: A night in Devil's hollow
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-4.png
+Title: Gathering the harvest
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-5.png
+Title: The gardener
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-6.png
+Title: The lantern man
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-7.png
+Title: Black Shuck leaping over Bungay church
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-8.png
+Title: Mari Lwyd
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-9.png
+Title: Night of the Demon film poster
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-10.png
+Title: The bower
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-11.png
+Title: Man-eating plant
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-12.png
+Title: Wirdston-in-the-Wold
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-13.png
+Title: Dragonhoard
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-14.png
+Title: Baba Yaga
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-15.png
+Title: The Fog film poster
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-16.png
+Title: Victorious
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-17.png
+Title: The procession
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-18.png
+Title: Imbolc
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-19.png
+Title: Hail Satan!
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-20.png
+Title: The Mushroomist
+Media: Digital Illustration
+Client: Personal Project
+Description: Add your description here.
+---
+Image: ./Portfolio-21.png
+Title: Green Man with Hagstone
+Media: Digital Illustration
+Client: Folklore Magazine, 2025
+Description: An illustration depicting a green man with wood antlers and some rather fetching candle and hag stone accessories.
