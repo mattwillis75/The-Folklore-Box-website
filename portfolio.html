@@ -446,7 +446,7 @@
                     artworkDetails.style.opacity = 1;
                     
                     const displaySharpImage = (img) => {
-                        const dpr = window.devicePixelRatio || 1;
+                        const dpr = 1;
                         mainViewer.style.maxWidth = `min(100%, 60vh, ${img.naturalWidth / dpr}px)`;
                         mainViewer.style.maxHeight = `min(74vh, ${img.naturalHeight / dpr}px)`;
 
