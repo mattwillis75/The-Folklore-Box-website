@@ -74,24 +74,24 @@
         }
 
         /* --- PORTFOLIO GALLERY LAYOUT --- */
-        main { padding-top: 85px; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
+        main { padding-top: 85px; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
 
-        .portfolio-header { text-align: center; padding: 0.6rem 1rem 0.4rem; flex-shrink: 0; }
+        .portfolio-header { text-align: center; padding: 1rem 1rem 0.5rem; flex-shrink: 0; }
         .portfolio-header h1 { font-size: 2rem; margin: 0; letter-spacing: 0.5px; }
 
         /* Viewer Section (Side-by-Side Layout) */
-        .viewer-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0.5rem 3rem 0.5rem 11rem; position: relative; box-sizing: border-box; }
+        .viewer-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 1rem 3rem 1rem 12rem; position: relative; box-sizing: border-box; }
 
-        .viewer-content { display: flex; align-items: flex-start; justify-content: center; gap: 3rem; max-width: 1450px; width: 100%; }
+        .viewer-content { display: flex; align-items: flex-start; justify-content: center; gap: 3.5rem; max-width: 1200px; width: 100%; height: 100%; max-height: 62vh; }
 
-        .viewer-image-col { flex: 1 1 62%; display: flex; justify-content: flex-end; align-items: flex-start; min-width: 0; }
+        .viewer-image-col { flex: 1 1 50%; height: 100%; display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
 
-        #main-viewer { width: auto; height: auto; max-height: 74vh; max-width: min(100%, 60vh); object-fit: contain; display: block; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #222; transition: opacity 0.4s ease, transform 0.4s ease; opacity: 0; }
+        #main-viewer { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #222; transition: opacity 0.4s ease, transform 0.4s ease; opacity: 0; }
 
         /* Right Side Details Panel */
-        .artwork-details { flex: 0 1 38%; max-width: 420px; align-self: flex-start; text-align: left; padding-top: 0; transition: opacity 0.4s ease; opacity: 0; }
+        .artwork-details { flex: 1 1 50%; max-width: 480px; text-align: left; padding-top: 0.5rem; transition: opacity 0.4s ease; opacity: 0; }
 
-        .artwork-title { font-family: 'Spectral', serif; font-style: italic; font-weight: 600; font-size: 2.3rem; line-height: 1.05; color: #ffffff; margin: 0 0 1.2rem 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent-red); display: inline-block; }
+        .artwork-title { font-family: 'Spectral', serif; font-style: italic; font-weight: 600; font-size: 2.3rem; line-height: 1.2; color: #ffffff; margin: 0 0 1.2rem 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent-red); display: inline-block; }
 
         .artwork-media { font-family: var(--font-body); font-size: 1.05rem; font-weight: 400; color: #e0e0e0; margin: 0 0 0.8rem 0; }
 
@@ -106,9 +106,9 @@
         @media (max-width: 950px) {
             main { height: auto; min-height: 100vh; }
             .viewer-container { flex-direction: column; padding: 1rem 1.5rem 2rem; }
-            .viewer-content { flex-direction: column; align-items: center; gap: 1.5rem; }
-            .viewer-image-col { justify-content: center; width: 100%; }
-            #main-viewer { max-width: 100%; max-height: 55vh; }
+            .viewer-content { flex-direction: column; align-items: center; max-height: none; gap: 1.5rem; }
+            .viewer-image-col { justify-content: center; width: 100%; height: auto; }
+            #main-viewer { max-height: 55vh; }
             .artwork-details { width: 100%; max-width: 600px; text-align: center; padding-top: 0; }
             .artwork-title { font-size: 1.8rem; }
             .commission-roundel { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: 320px; height: auto; border-radius: 3px; font-size: 0.85rem; padding: 0.9rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(204,0,0,0.3); }
@@ -452,20 +452,16 @@
                     
                     artworkDetails.style.opacity = 1;
                     
-                    const displaySharpImage = (img) => {
-                        const dpr = window.devicePixelRatio || 1;
-                        mainViewer.style.maxWidth = `min(100%, 60vh, ${img.naturalWidth / dpr}px)`;
-                        mainViewer.style.maxHeight = `min(74vh, ${img.naturalHeight / dpr}px)`;
-
-                        mainViewer.src = img.src;
+                    if (newImage.complete) {
+                        mainViewer.src = newImage.src;
                         mainViewer.style.opacity = 1;
                         mainViewer.style.transform = 'scale(1)';
-                    };
-
-                    if (newImage.complete) {
-                        displaySharpImage(newImage);
                     } else {
-                        newImage.onload = () => displaySharpImage(newImage);
+                        newImage.onload = () => {
+                            mainViewer.src = newImage.src;
+                            mainViewer.style.opacity = 1;
+                            mainViewer.style.transform = 'scale(1)';
+                        };
                     }
                 }, fadeDelay);
 
