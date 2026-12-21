@@ -6,7 +6,7 @@
     <title>British Folklore & Myth Illustration Portfolio | The Folklore Box</title>
     <meta name="description" content="Explore the illustration portfolio of Matt Willis. Discover atmospheric, original artwork inspired by British folklore, Norfolk legends, and dark mythology.">
     
-    <!-- Google Fonts: Lato Light/SemiBold and Spectral Regular/Italic/SemiBold Italic -->
+    <!-- Google Fonts: Lato Light/Regular/SemiBold and Spectral Regular/Italic/SemiBold Italic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600&family=Spectral:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
@@ -74,24 +74,24 @@
         }
 
         /* --- PORTFOLIO GALLERY LAYOUT --- */
-        main { padding-top: 85px; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
+        main { padding-top: 85px; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
 
-        .portfolio-header { text-align: center; padding: 1rem 1rem 0.5rem; flex-shrink: 0; }
+        .portfolio-header { text-align: center; padding: 0.6rem 1rem 0.4rem; flex-shrink: 0; }
         .portfolio-header h1 { font-size: 2rem; margin: 0; letter-spacing: 0.5px; }
 
-       /* Viewer Section (Side-by-Side Layout) */
+        /* Viewer Section (Side-by-Side Layout) */
         .viewer-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0.5rem 3rem 0.5rem 11rem; position: relative; box-sizing: border-box; }
 
-        .viewer-content { display: flex; align-items: center; justify-content: center; gap: 3rem; max-width: 1450px; width: 100%; height: 100%; }
+        .viewer-content { display: flex; align-items: center; justify-content: center; gap: 3rem; max-width: 1450px; width: 100%; }
 
-        .viewer-image-col { flex: 1 1 62%; height: 100%; display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
+        .viewer-image-col { flex: 1 1 62%; display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
 
-        #main-viewer { width: auto; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #222; transition: opacity 0.4s ease, transform 0.4s ease; opacity: 0; }
+        #main-viewer { width: auto; height: auto; max-height: 74vh; max-width: min(100%, 60vh); object-fit: contain; display: block; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border: 1px solid #222; transition: opacity 0.4s ease, transform 0.4s ease; opacity: 0; }
 
         /* Right Side Details Panel */
-        .artwork-details { flex: 0 1 38%; max-width: 420px; align-self: flex-start; text-align: left; padding-top: 1rem; transition: opacity 0.4s ease; opacity: 0; }
+        .artwork-details { flex: 0 1 38%; max-width: 420px; align-self: center; text-align: left; padding-top: 0; transition: opacity 0.4s ease; opacity: 0; }
 
-        .artwork-title { font-family: 'Spectral', serif; font-style: italic; font-weight: 600; font-size: 2.3rem; line-height: 1.2; color: #ffffff; margin: 0 0 1.2rem 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent-red); display: inline-block; }
+        .artwork-title { font-family: 'Spectral', serif; font-style: italic; font-weight: 600; font-size: 2.3rem; line-height: 1.05; color: #ffffff; margin: 0 0 1.2rem 0; padding-bottom: 0.6rem; border-bottom: 2px solid var(--accent-red); display: inline-block; }
 
         .artwork-media { font-family: var(--font-body); font-size: 1.05rem; font-weight: 400; color: #e0e0e0; margin: 0 0 0.8rem 0; }
 
@@ -106,9 +106,9 @@
         @media (max-width: 950px) {
             main { height: auto; min-height: 100vh; }
             .viewer-container { flex-direction: column; padding: 1rem 1.5rem 2rem; }
-            .viewer-content { flex-direction: column; align-items: center; max-height: none; gap: 1.5rem; }
-            .viewer-image-col { justify-content: center; width: 100%; height: auto; }
-            #main-viewer { max-height: 55vh; }
+            .viewer-content { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .viewer-image-col { justify-content: center; width: 100%; }
+            #main-viewer { max-width: 100%; max-height: 55vh; }
             .artwork-details { width: 100%; max-width: 600px; text-align: center; padding-top: 0; }
             .artwork-title { font-size: 1.8rem; }
             .commission-roundel { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: 320px; height: auto; border-radius: 3px; font-size: 0.85rem; padding: 0.9rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(204,0,0,0.3); }
@@ -338,7 +338,6 @@
             function runEntranceAnimation() {
                 centerTrack(true);
 
-                // 1. Place all thumbnails at their starting positions (hidden & tucked toward the center)
                 thumbElements.forEach((el, i) => {
                     const diff = i - currentIndex;
                     const distance = Math.abs(diff);
@@ -350,17 +349,14 @@
                         el.style.transform = 'scale(0.6)';
                         el.querySelector('img').style.borderColor = 'var(--accent-red)';
                     } else {
-                        // Pull left items slightly right, and right items slightly left
                         const pullX = diff < 0 ? 70 : -70;
                         el.style.transform = `translateX(${pullX}px) scale(0.4)`;
                         el.querySelector('img').style.borderColor = 'transparent';
                     }
                 });
 
-                // Force browser reflow so starting state registers
                 track.offsetHeight;
 
-                // 2. Animate center image in first, then fan outward to left & right
                 thumbElements.forEach((el, i) => {
                     const distance = Math.abs(i - currentIndex);
                     const delay = distance === 0 ? 100 : 300 + (distance * 65);
@@ -383,7 +379,6 @@
                     el.style.filter = filter;
                 });
 
-                // 3. Clear entrance delays once finished so normal navigation is snappy
                 setTimeout(() => {
                     thumbElements.forEach(el => { el.style.transition = ''; });
                     hasAnimatedIn = true;
@@ -419,7 +414,7 @@
                 centerTrack(false);
             }
 
-            // Image Preloading & Details Update
+            // Image Preloading, Sharpness Cap & Details Update
             function selectItem(index, isInitialLoad = false) {
                 if (index < 0) index = portfolioItems.length - 1;
                 if (index >= portfolioItems.length) index = 0;
@@ -427,12 +422,10 @@
                 currentIndex = index;
                 const item = portfolioItems[currentIndex];
                 
-                // 1. Fade out the current elements
                 mainViewer.style.opacity = 0;
                 artworkDetails.style.opacity = 0;
                 mainViewer.style.transform = 'scale(0.98)';
                 
-                // 2. Pre-load the new image secretly in the background
                 const newImage = new Image();
                 newImage.src = item.src;
                 
@@ -452,16 +445,20 @@
                     
                     artworkDetails.style.opacity = 1;
                     
-                    if (newImage.complete) {
-                        mainViewer.src = newImage.src;
+                    const displaySharpImage = (img) => {
+                        const dpr = window.devicePixelRatio || 1;
+                        mainViewer.style.maxWidth = `min(100%, 60vh, ${img.naturalWidth / dpr}px)`;
+                        mainViewer.style.maxHeight = `min(74vh, ${img.naturalHeight / dpr}px)`;
+
+                        mainViewer.src = img.src;
                         mainViewer.style.opacity = 1;
                         mainViewer.style.transform = 'scale(1)';
+                    };
+
+                    if (newImage.complete) {
+                        displaySharpImage(newImage);
                     } else {
-                        newImage.onload = () => {
-                            mainViewer.src = newImage.src;
-                            mainViewer.style.opacity = 1;
-                            mainViewer.style.transform = 'scale(1)';
-                        };
+                        newImage.onload = () => displaySharpImage(newImage);
                     }
                 }, fadeDelay);
 
@@ -475,6 +472,19 @@
             window.slideCarousel = function(direction) {
                 selectItem(currentIndex + direction);
             }
+
+            // --- KEYBOARD ARROW NAVIGATION ---
+            document.addEventListener('keydown', (e) => {
+                const commissionOverlay = document.getElementById('commission-overlay');
+                if (commissionOverlay && commissionOverlay.classList.contains('active')) return;
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+                if (e.key === 'ArrowLeft') {
+                    slideCarousel(-1);
+                } else if (e.key === 'ArrowRight') {
+                    slideCarousel(1);
+                }
+            });
 
             window.addEventListener('resize', () => {
                 if (hasAnimatedIn) updateCarouselUI();
