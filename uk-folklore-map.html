@@ -165,6 +165,26 @@
             display: block;
         }
 
+        #popup-image {
+            display: none;
+            max-width: 100%;
+            max-height: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 1.5rem;
+        }
+
+        #popup-image {
+            display: none;
+            max-width: 100%;
+            max-height: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 1.5rem;
+        }
+
         .popup-placeholder-circle {
             width: 110px;
             height: 110px;
@@ -528,7 +548,8 @@
 
             <!-- Stage 3: Location Description Popup -->
             <div id="location-popup">
-                <div class="popup-placeholder-circle"></div>
+                <img id="popup-image" src="" alt="Location Preview">
+                <div id="popup-placeholder" class="popup-placeholder-circle"></div>
                 <p id="popup-description"></p>
                 <div class="popup-choices" id="popup-choices"></div>
             </div>
@@ -746,6 +767,7 @@
                 villageShop: {
                     name: "Godfrey's Village Shop",
                     startsUnlocked: true,
+                    popupImage: "images/Game/the-village-shop-1.png",
                     description: "The bell above Godfrey's Village Shop is silent, though a dim lantern flickers behind the dusty glass. Shelves of jars, twine, and curious village sundries line the dark interior. Do you want to enter the shop?",
                     characterImage: "images/Game/the-shopkeeper-1.jpg",
                     characterAlt: "Godfrey the Shopkeeper",
@@ -845,9 +867,10 @@
                 theSunderedStone: {
                     name: "The Sundered Stone",
                     startsUnlocked: false,
+                    popupImage: "images/Game/the-sundered-stone-1.png",
                     lockedDescription: "The shutters of The Sundered Stone are drawn tight and the heavy oak door is bolted from within. Perhaps someone else in the village knows how to get the landlord to answer.",
                     description: "You rap twice on the oak door and mention Godfrey's name. A heavy iron bolt slides back and warm hearthlight spills onto the cobbles. Do you step inside?",
-                    characterImage: null,
+                    characterImage: "images/Game/the-sundered-stone-2.png",
                     characterAlt: "The Landlord",
                     entryNodes: [
                         { requiresFlag: "mysterySolved", node: "afterSolved" },
@@ -897,9 +920,10 @@
                 theVillageWell: {
                     name: "The Village Well",
                     startsUnlocked: false,
+                    popupImage: "images/Game/village-well-1.png",
                     lockedDescription: "A rusted iron grate is padlocked tightly across the mouth of the stone well. You'll need a key to lift it.",
                     description: "Cold mist drifts up through the iron grate of the Village Well. With the landlord's iron key in your pocket, do you unlock the padlock and look inside?",
-                    characterImage: null,
+                    characterImage: null, // Swap to "images/Game/village-well-2.png" once uploaded
                     characterAlt: "The Village Well",
                     entryNodes: [
                         { requiresFlag: "foundCharm", node: "emptyWell" },
@@ -940,8 +964,9 @@
                 theVillageSquare: {
                     name: "The Village Square",
                     startsUnlocked: true,
+                    popupImage: "images/Game/village-square-1.png",
                     description: "A ring of worn paving stones encircles the weathered megalith at the heart of Wirdston-in-the-Wold. A faint, low hum vibrates through the cobbles beneath your boots. Do you inspect the standing stone closely?",
-                    characterImage: null,
+                    characterImage: "images/Game/village-square-2.png",
                     characterAlt: "The Village Square",
                     entryNodes: [
                         { requiresFlag: "mysterySolved", node: "calmed" },
@@ -1018,6 +1043,8 @@
             const gameStage = document.getElementById('game-stage');
             const baseMap = document.getElementById('base-map');
             const locationPopup = document.getElementById('location-popup');
+            const popupImage = document.getElementById('popup-image');
+            const popupPlaceholder = document.getElementById('popup-placeholder');
             const popupDescription = document.getElementById('popup-description');
             const popupChoices = document.getElementById('popup-choices');
 
@@ -1158,6 +1185,16 @@
 
                 activeLocationKey = locationKey;
                 popupChoices.innerHTML = '';
+
+                if (data.popupImage) {
+                    popupImage.src = data.popupImage;
+                    popupImage.alt = data.name || 'Location Preview';
+                    popupImage.style.display = 'block';
+                    popupPlaceholder.style.display = 'none';
+                } else {
+                    popupImage.style.display = 'none';
+                    popupPlaceholder.style.display = 'block';
+                }
 
                 const isUnlocked = Boolean(gameState.unlockedLocations[locationKey]);
 
