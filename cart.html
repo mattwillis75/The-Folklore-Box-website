@@ -59,6 +59,20 @@
         .cart-warning { background: rgba(204, 0, 0, 0.1); border: 1px solid var(--accent-red); color: var(--accent-red); font-weight: bold; text-align: center; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; font-size: 0.95rem; display: none; }
         .paypal-disabled { pointer-events: none; opacity: 0.4; filter: grayscale(100%); }
 
+        /* Promo / Reward Code Box */
+        .cart-promo-box { margin-bottom: 1.5rem; border-bottom: 1px solid #222; padding-bottom: 1.5rem; }
+        .cart-promo-box label { display: block; color: #aaa; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .promo-input-row { display: flex; gap: 0.75rem; }
+        .promo-input-row input { flex: 1; padding: 0.85rem 1rem; background: #111; color: #fff; border: 1px solid #333; border-radius: 3px; font-family: 'Lato', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
+        .promo-input-row input:focus { outline: none; border-color: var(--accent-red); }
+        .promo-input-row button { background: var(--accent-red); color: #fff; border: none; padding: 0 1.5rem; border-radius: 3px; font-family: 'Lato', sans-serif; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: background 0.2s; }
+        .promo-input-row button:hover { background: #a30000; }
+        .promo-msg { margin-top: 0.6rem; font-size: 0.9rem; min-height: 1.2em; }
+        .promo-msg.success { color: #4ade80; }
+        .promo-msg.error { color: var(--accent-red); }
+        .cart-gift-item { background: rgba(204, 0, 0, 0.08); border: 1px dashed var(--accent-red); border-radius: 4px; padding: 1rem 1.25rem; margin-top: 1rem; }
+        .gift-free-label { color: #4ade80; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
         @media (max-width: 600px) {
             .cart-container { padding: 1.5rem; border-left: none; border-right: none; border-radius: 0; }
             header { padding: 1rem 1.5rem; }
@@ -96,6 +110,15 @@
                     Minimum wholesale spend is £75.00 before postage. Add more items to unlock checkout.
                 </div>
 
+                <div class="cart-promo-box" id="cart-promo-box">
+                    <label for="promo-code-input">Reward or Promo Code:</label>
+                    <div class="promo-input-row">
+                        <input type="text" id="promo-code-input" placeholder="Enter code">
+                        <button type="button" id="apply-promo-btn">Apply</button>
+                    </div>
+                    <div class="promo-msg" id="promo-msg"></div>
+                </div>
+
                 <div class="cart-shipping-selector">
                     <label for="cart-destination">Deliver to:</label>
                     <select id="cart-destination">
@@ -106,6 +129,10 @@
                 
                 <div class="cart-breakdown">
                     <div class="cart-row"><span>Items:</span><span id="cart-subtotal">£0.00</span></div>
+                    <div class="cart-row" id="cart-reward-row" style="display: none; color: #4ade80;">
+                        <span id="cart-reward-label">Reward:</span>
+                        <span>FREE</span>
+                    </div>
                     <div class="cart-row"><span>Postage:</span><span id="cart-shipping-cost">£0.00</span></div>
                 </div>
                 
@@ -131,6 +158,69 @@
             const destSelect = document.getElementById('cart-destination');
             const cartWarning = document.getElementById('cart-warning');
             const paypalContainer = document.getElementById('paypal-button-container');
+
+            // Free Gift / Reward Codes (Add more codes here anytime)
+            const REWARD_CODES = {
+                WIRDSTONPIN: {
+                    code: "WIRDSTONPIN",
+                    title: "Wirdston-in-the-Wold Standing Stone Pin Badge",
+                    label: "Wirdston-in-the-Wold Reward"
+                }
+            };
+
+            const promoBox = document.getElementById('cart-promo-box');
+            const promoInput = document.getElementById('promo-code-input');
+            const applyPromoBtn = document.getElementById('apply-promo-btn');
+            const promoMsg = document.getElementById('promo-msg');
+            const rewardRow = document.getElementById('cart-reward-row');
+            const rewardLabel = document.getElementById('cart-reward-label');
+
+            let activePromo = null;
+            if (!isWholesale) {
+                const savedCode = sessionStorage.getItem('folklorePromoCode');
+                if (savedCode && REWARD_CODES[savedCode]) {
+                    activePromo = REWARD_CODES[savedCode];
+                    if (promoInput) promoInput.value = savedCode;
+                }
+            }
+
+            function applyPromoCode() {
+                if (isWholesale) return;
+                const entered = promoInput.value.trim().toUpperCase();
+                if (!entered) {
+                    promoMsg.textContent = "Please enter a code.";
+                    promoMsg.className = "promo-msg error";
+                    return;
+                }
+                if (REWARD_CODES[entered]) {
+                    activePromo = REWARD_CODES[entered];
+                    sessionStorage.setItem('folklorePromoCode', entered);
+                    promoMsg.textContent = `Code applied: Free ${activePromo.title} added to your order!`;
+                    promoMsg.className = "promo-msg success";
+                    updateCartUI();
+                } else {
+                    promoMsg.textContent = "Sorry, that code isn't valid.";
+                    promoMsg.className = "promo-msg error";
+                }
+            }
+
+            window.removePromoCode = function() {
+                activePromo = null;
+                sessionStorage.removeItem('folklorePromoCode');
+                if (promoInput) promoInput.value = '';
+                if (promoMsg) { promoMsg.textContent = ''; promoMsg.className = 'promo-msg'; }
+                updateCartUI();
+            };
+
+            if (applyPromoBtn) applyPromoBtn.addEventListener('click', applyPromoCode);
+            if (promoInput) {
+                promoInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        applyPromoCode();
+                    }
+                });
+            }
 
             let postalRates = {};
             try {
@@ -179,9 +269,12 @@
                     document.getElementById('cart-total').textContent = `Total: £0.00`;
                     paypalContainer.style.display = 'none';
                     cartWarning.style.display = 'none';
+                    if (promoBox) promoBox.style.display = 'none';
+                    if (rewardRow) rewardRow.style.display = 'none';
                     return;
                 } else {
                     paypalContainer.style.display = 'block';
+                    if (promoBox) promoBox.style.display = isWholesale ? 'none' : 'block';
                 }
 
                 const dest = destSelect.value;
@@ -247,6 +340,25 @@
                 }
 
                 finalTotal = itemsTotal + shippingTotal;
+
+                if (activePromo && !isWholesale) {
+                    cartItemsContainer.innerHTML += `
+                        <div class="cart-item cart-gift-item">
+                            <div class="cart-item-title">
+                                ${activePromo.title}<br>
+                                <span style="font-size:0.85rem; color:#4ade80; font-weight:normal;">Code applied: ${activePromo.code}</span>
+                            </div>
+                            <div class="cart-item-total gift-free-label">FREE</div>
+                            <button class="remove-btn" onclick="removePromoCode()" title="Remove reward">&times;</button>
+                        </div>
+                    `;
+                    if (rewardRow && rewardLabel) {
+                        rewardLabel.textContent = `Free Gift (${activePromo.code}):`;
+                        rewardRow.style.display = 'flex';
+                    }
+                } else if (rewardRow) {
+                    rewardRow.style.display = 'none';
+                }
 
                 document.getElementById('cart-subtotal').textContent = `£${itemsTotal.toFixed(2)}`;
                 document.getElementById('cart-shipping-cost').textContent = `£${shippingTotal.toFixed(2)}`;
@@ -330,6 +442,14 @@
                             };
                         });
                         
+                        if (activePromo && !isWholesale) {
+                            paypalItems.push({
+                                name: `FREE GIFT: ${activePromo.title} (${activePromo.code})`.substring(0, 127),
+                                unit_amount: { currency_code: 'GBP', value: '0.00' },
+                                quantity: '1'
+                            });
+                        }
+
                         if (isWholesale && itemsTotal < 75) { alert("Minimum wholesale spend of £75 not met."); return; }
 
                         let finalTotal = itemsTotal + shippingTotal;
@@ -361,9 +481,13 @@
                                     // NEW: Capture the note string with an indented line break for readability
                                     const noteStr = item.notes ? `\n   -> Note: ${item.notes}` : ''; 
                                     
-                                    // Inject noteStr into the final order breakdown string sent to Sheets / EmailJS
+                                   // Inject noteStr into the final order breakdown string sent to Sheets / EmailJS
                                     orderBreakdown += `${item.quantity || 1}x ${item.title}${sizeStr} - £${itemTotal.toFixed(2)}${noteStr}\n`;
                                 });
+
+                                if (activePromo && !isWholesale) {
+                                    orderBreakdown += `1x FREE GIFT: ${activePromo.title} (Code: ${activePromo.code}) - FREE\n`;
+                                }
 
                                 const shippingCostEl = document.getElementById('cart-shipping-cost');
                                 const totalPaidEl = document.getElementById('cart-total');
@@ -428,7 +552,7 @@
                                     order_details: orderBreakdown.trim(),
                                     subtotal: '£' + subtotal.toFixed(2),
                                     shipping_cost: shippingCostText,
-                                    discount: isWholesale ? 'Wholesale Applied' : '£0.00',
+                                    discount: isWholesale ? 'Wholesale Applied' : (activePromo ? `${activePromo.code} (Free Pin Badge)` : '£0.00'),
                                     total_paid: totalPaidText,
                                     order_id: details.id
                                 };
@@ -451,6 +575,8 @@
                                     // 🚨 WAIT for the fetch to finish before redirecting!
                                     alert('Payment successful! We have received your order, ' + details.payer.name.given_name + ', and an email confirmation will be sent to you shortly.');
                                     cart = []; 
+                                    activePromo = null;
+                                    sessionStorage.removeItem('folklorePromoCode');
                                     localStorage.setItem(cartKey, JSON.stringify(cart)); 
                                     window.location.href = 'shop.html';
                                 });
@@ -460,6 +586,8 @@
                                 // Fallback just in case building the payload fails
                                 alert('Payment successful! We have received your order, ' + details.payer.name.given_name + ', and an email confirmation will be sent to you shortly.');
                                 cart = []; 
+                                activePromo = null;
+                                sessionStorage.removeItem('folklorePromoCode');
                                 localStorage.setItem(cartKey, JSON.stringify(cart)); 
                                 window.location.href = 'shop.html';
                             }
