@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UK Folklore Map | The Folklore Box</title>
+    <title>Wirdston-in-the-Wold | The Folklore Box</title>
     <meta name="description" content="Explore the myths, cryptids, and hauntings of Norfolk on our interactive folklore game.">
     
     <!-- Google Fonts -->
@@ -175,16 +175,6 @@
             margin: 0 auto 1.5rem;
         }
 
-        #popup-image {
-            display: none;
-            max-width: 100%;
-            max-height: 150px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            margin: 0 auto 1.5rem;
-        }
-
         .popup-placeholder-circle {
             width: 110px;
             height: 110px;
@@ -295,7 +285,87 @@
             font-size: 1rem;
             line-height: 1.6;
             color: #ffffff;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Completion Reward Box */
+        #dialogue-reward {
+            display: none;
+            background: #111111;
+            border: 1px solid var(--accent-red);
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
+        #dialogue-reward.active {
+            display: block;
+        }
+
+        .reward-title {
+            font-family: 'Spectral', serif;
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin: 0 0 0.35rem;
+        }
+
+        .reward-note {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.82rem;
+            color: #cccccc;
+            margin: 0 0 0.75rem;
+            line-height: 1.45;
+        }
+
+        .reward-code-box {
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #ffffff;
+            background: #000000;
+            border: 1px dashed var(--accent-red);
+            padding: 0.45rem 0.75rem;
+            margin-bottom: 0.75rem;
+            user-select: all;
+            -webkit-user-select: all;
+        }
+
+        .reward-actions {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .reward-btn {
+            background: var(--accent-red);
+            color: #ffffff;
+            border: 1px solid var(--accent-red);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.5rem 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .reward-btn:hover {
+            background: #a30000;
+        }
+
+        .reward-btn.secondary {
+            background: transparent;
+            color: #ffffff;
+            border-color: #555555;
+        }
+
+        .reward-btn.secondary:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+            background: transparent;
         }
 
         #dialogue-options {
@@ -489,7 +559,7 @@
                         <div class="dropdown-divider"></div>
                         <a href="index.html#about">About the Artist</a>
                         <div class="dropdown-divider"></div>
-                        <a href="index.html#map-teaser">The Folklore Map</a>
+                        <a href="index.html#map-teaser">Wirdston-in-the-Wold</a>
                     </div>
                 </li>
                 <li><a href="portfolio.html">Portfolio</a></li>
@@ -497,7 +567,7 @@
                 <li><a href="events.html">Events</a></li>
                 <li><a href="uk-folklore-map.html" class="active-page">Wirdston-in-the-Wold</a></li>
                 <li><a href="journal.html">Journal</a></li>
-                <li><a href="wholesale.html" >Wholesale</a></li>
+                <li><a href="wholesale.html">Wholesale</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="cart.html" id="cart-toggle">Cart (<span id="cart-count">0</span>)</a></li>
             </ul>
@@ -540,7 +610,7 @@
                          points="714,540 692,549 676,567 675,585 660,598 646,615 649,634 681,658 732,666 760,668 786,651 807,628 808,605 794,589 789,557 764,545">
                     <title>The Village Well</title>
                 </polygon>
-</svg>
+            </svg>
 
             <!-- Stage 3: Location Description Popup -->
             <div id="location-popup">
@@ -560,6 +630,15 @@
                     <div>
                         <div id="dialogue-notice"></div>
                         <div id="dialogue-speech"></div>
+                        <div id="dialogue-reward">
+                            <p class="reward-title">Reward Unlocked: Free Pin Badge</p>
+                            <p class="reward-note">Enter this code at checkout with any shop order to receive a free <strong>Wirdston-in-the-Wold Standing Stone</strong> pin badge:</p>
+                            <div class="reward-code-box" id="reward-code-display"></div>
+                            <div class="reward-actions">
+                                <button type="button" class="reward-btn" id="copy-reward-btn">Copy Code</button>
+                                <a href="shop.html" class="reward-btn secondary">Visit Shop</a>
+                            </div>
+                        </div>
                     </div>
                     <div id="dialogue-options"></div>
                 </div>
@@ -741,6 +820,9 @@
     <!-- Interactive Game Script (Standalone & Safari-Safe) -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+
+            // Completion Reward Code (must match the code you add to discounts.txt)
+            const REWARD_CODE = "WIRDSTONPIN";
 
             // 1. Inventory Items Catalog
             const itemCatalog = {
@@ -987,12 +1069,14 @@
                         },
                         solved: {
                             speech: "The slate disc clicks flush into the granite. At once the low hum fades, the wind drops across the wold, and the lantern light in the surrounding cottages glows steadier than before.",
+                            showReward: true,
                             options: [
                                 { text: "Return to Wirdston-in-the-Wold." }
                             ]
                         },
                         calmed: {
                             speech: "The Spiral Stone Charm rests securely inside the hollow. The ancient stone stands silent and still in the centre of the square.",
+                            showReward: true,
                             options: [
                                 { text: "Return to the map." }
                             ]
@@ -1049,11 +1133,28 @@
             const dialoguePlaceholder = document.getElementById('dialogue-portrait-placeholder');
             const dialogueNotice = document.getElementById('dialogue-notice');
             const dialogueSpeech = document.getElementById('dialogue-speech');
+            const dialogueReward = document.getElementById('dialogue-reward');
+            const rewardCodeDisplay = document.getElementById('reward-code-display');
+            const copyRewardBtn = document.getElementById('copy-reward-btn');
             const dialogueOptions = document.getElementById('dialogue-options');
 
             const inventorySlots = document.getElementById('inventory-slots');
             const inventoryInspect = document.getElementById('inventory-inspect');
             const resetGameBtn = document.getElementById('reset-game-btn');
+
+            if (rewardCodeDisplay) rewardCodeDisplay.textContent = REWARD_CODE;
+            if (copyRewardBtn) {
+                copyRewardBtn.addEventListener('click', () => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(REWARD_CODE).then(() => {
+                            copyRewardBtn.textContent = 'Copied!';
+                            setTimeout(() => { copyRewardBtn.textContent = 'Copy Code'; }, 1800);
+                        });
+                    } else {
+                        copyRewardBtn.textContent = REWARD_CODE;
+                    }
+                });
+            }
 
             // Prevent clicks inside popups from bubbling back to the map stage
             locationPopup.addEventListener('click', (e) => e.stopPropagation());
@@ -1272,6 +1373,9 @@
                 }
 
                 dialogueSpeech.textContent = node.speech;
+                if (dialogueReward) {
+                    dialogueReward.classList.toggle('active', Boolean(node.showReward));
+                }
                 dialogueOptions.innerHTML = '';
 
                 node.options.forEach(opt => {
@@ -1306,6 +1410,7 @@
                 locationPopup.classList.remove('active');
                 dialogueScreen.classList.remove('active');
                 dialogueNotice.classList.remove('active');
+                if (dialogueReward) dialogueReward.classList.remove('active');
                 activeLocationKey = null;
             }
 
