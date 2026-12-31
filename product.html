@@ -402,7 +402,14 @@
                 }
             }
 
-            let displayPrice = isWholesale ? Math.round(currentProduct.basePrice * 0.60 * 100) / 100 : currentProduct.basePrice;
+            const productSections = Array.isArray(currentProduct.sections)
+                ? currentProduct.sections
+                : (currentProduct.sections ? currentProduct.sections.split(',').map(s => s.trim()) : []);
+            const onPrintSale = !isWholesale && productSections.some(s => s.toLowerCase() === 'print sale');
+
+            let displayPrice = isWholesale
+                ? Math.round(currentProduct.basePrice * 0.60 * 100) / 100
+                : (onPrintSale ? Math.round(currentProduct.basePrice * 0.50 * 100) / 100 : currentProduct.basePrice);
 
             document.getElementById('product-container').innerHTML = `
                 <div style="grid-column: 1 / -1; margin-bottom: -15px;">
@@ -420,9 +427,9 @@
                     <div>
                         <h1 class="product-title">${currentProduct.title}</h1>
                         <p class="product-price">
-                            ${isWholesale ? `<span style="text-decoration: line-through; color: #888; font-size: 1rem; margin-right: 10px;">£${currentProduct.basePrice.toFixed(2)}</span>` : ''}
-                            £${displayPrice.toFixed(2)}
-                            ${isWholesale ? ' <span style="font-size: 0.9rem; color: #888;">(Wholesale)</span>' : ''}
+                            ${(isWholesale || onPrintSale) ? `<span style="text-decoration: line-through; color: #888; font-size: 1rem; margin-right: 10px;">£${currentProduct.basePrice.toFixed(2)}</span>` : ''}
+                            <span style="${onPrintSale ? 'color: var(--accent-red); font-weight: 600;' : ''}">£${displayPrice.toFixed(2)}</span>
+                            ${isWholesale ? ' <span style="font-size: 0.9rem; color: #888;">(Wholesale)</span>' : (onPrintSale ? ' <span style="font-size: 0.85rem; color: var(--accent-red); text-transform: uppercase; letter-spacing: 1px;">(50% Off Print Sale)</span>' : '')}
                         </p>
                         <div style="margin-bottom: 30px;">
                             ${notesHtml}
@@ -456,7 +463,15 @@
                     return;
                 }
             }
-            addToSmartCart(currentProduct.id, currentProduct.title, currentProduct.basePrice, currentProduct.postalClass, selectedSize, itemNotes);
+            const productSections = Array.isArray(currentProduct.sections)
+                ? currentProduct.sections
+                : (currentProduct.sections ? currentProduct.sections.split(',').map(s => s.trim()) : []);
+            const onPrintSale = !isWholesale && productSections.some(s => s.toLowerCase() === 'print sale');
+            const cartPrice = onPrintSale
+                ? Math.round(currentProduct.basePrice * 0.50 * 100) / 100
+                : currentProduct.basePrice;
+
+            addToSmartCart(currentProduct.id, currentProduct.title, cartPrice, currentProduct.postalClass, selectedSize, itemNotes);
         };
 
         // NEW: Accept the 'notes' parameter
