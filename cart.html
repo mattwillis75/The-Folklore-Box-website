@@ -59,6 +59,11 @@
         .cart-warning { background: rgba(204, 0, 0, 0.1); border: 1px solid var(--accent-red); color: var(--accent-red); font-weight: bold; text-align: center; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; font-size: 0.95rem; display: none; }
         .paypal-disabled { pointer-events: none; opacity: 0.4; filter: grayscale(100%); }
 
+        /* Newsletter Opt-In Checkbox */
+        .cart-optin-box { margin: 1.25rem 0 1.5rem; padding: 1rem 1.25rem; background: #111; border: 1px solid #2a2a2a; border-radius: 4px; }
+        .cart-optin-label { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; font-size: 0.9rem; color: #cccccc; line-height: 1.45; }
+        .cart-optin-label input[type="checkbox"] { margin-top: 0.2rem; width: 16px; height: 16px; accent-color: var(--accent-red); cursor: pointer; flex-shrink: 0; }
+
         /* Promo / Reward Code Box */
         .cart-promo-box { margin-bottom: 1.5rem; border-bottom: 1px solid #222; padding-bottom: 1.5rem; }
         .cart-promo-box label { display: block; color: #aaa; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
@@ -137,6 +142,14 @@
                 </div>
                 
                 <div class="cart-total" id="cart-total">Total: £0.00</div>
+
+                <div class="cart-optin-box" id="cart-optin-box">
+                    <label class="cart-optin-label" for="marketing-optin">
+                        <input type="checkbox" id="marketing-optin">
+                        <span>Yes, keep me in the loop with occasional folklore updates, new releases, and shop discount codes (unsubscribe anytime).</span>
+                    </label>
+                </div>
+
                 <div id="paypal-button-container"></div>
             </div>
         </div>
@@ -169,6 +182,7 @@
             };
 
             const promoBox = document.getElementById('cart-promo-box');
+            const optInBox = document.getElementById('cart-optin-box');
             const promoInput = document.getElementById('promo-code-input');
             const applyPromoBtn = document.getElementById('apply-promo-btn');
             const promoMsg = document.getElementById('promo-msg');
@@ -271,10 +285,12 @@
                     cartWarning.style.display = 'none';
                     if (promoBox) promoBox.style.display = 'none';
                     if (rewardRow) rewardRow.style.display = 'none';
+                    if (optInBox) optInBox.style.display = 'none';
                     return;
                 } else {
                     paypalContainer.style.display = 'block';
                     if (promoBox) promoBox.style.display = isWholesale ? 'none' : 'block';
+                    if (optInBox) optInBox.style.display = isWholesale ? 'none' : 'block';
                 }
 
                 const dest = destSelect.value;
@@ -481,7 +497,7 @@
                                     // NEW: Capture the note string with an indented line break for readability
                                     const noteStr = item.notes ? `\n   -> Note: ${item.notes}` : ''; 
                                     
-                                   // Inject noteStr into the final order breakdown string sent to Sheets / EmailJS
+                                    // Inject noteStr into the final order breakdown string sent to Sheets / EmailJS
                                     orderBreakdown += `${item.quantity || 1}x ${item.title}${sizeStr} - £${itemTotal.toFixed(2)}${noteStr}\n`;
                                 });
 
@@ -556,6 +572,22 @@
                                     total_paid: totalPaidText,
                                     order_id: details.id
                                 };
+
+                                // Subscribe opted-in retail customers to MailerLite
+                                const marketingOptIn = document.getElementById('marketing-optin');
+                                if (!isWholesale && marketingOptIn && marketingOptIn.checked && details.payer && details.payer.email_address) {
+                                    const mlBody = new URLSearchParams();
+                                    mlBody.append('fields[email]', details.payer.email_address);
+                                    mlBody.append('ml-submit', '1');
+                                    mlBody.append('anticsrf', 'true');
+
+                                    fetch('https://assets.mailerlite.com/jsonp/2588341/forms/196398444208719424/subscribe', {
+                                        method: 'POST',
+                                        mode: 'no-cors',
+                                        keepalive: true,
+                                        body: mlBody
+                                    }).catch(err => console.error('MailerLite opt-in failed:', err));
+                                }
 
                                 // USING THE CORRECT, AUTHORIZED WEB APP URL
                                 const scriptURL = 'https://script.google.com/macros/s/AKfycbwaaQwZh7OD_ZL6kuEeehNUBjxVwfAdQfNrPd8yMajBVRUQKfJxi-H97TWeODqQ-yfN/exec';
