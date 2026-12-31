@@ -103,6 +103,7 @@
         .product-prices { font-family: 'Lato', sans-serif; margin-bottom: 0; margin-top: 1rem; }
         .product-prices p { margin: 0; font-size: 1.2rem; color: #ffffff; font-weight: 300; }
         .original-price { text-decoration: line-through; color: var(--text-muted); font-size: 0.9rem; margin-right: 8px; }
+        .sale-price { color: var(--accent-red); font-weight: 600; }
 
         footer { background: var(--bg-color); color: #ffffff; padding: 4rem 2rem; text-align: center; border-top: 1px solid #222; margin-top: auto; }
         footer a { color: #ffffff; text-decoration: none; margin: 0 1rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s ease; }
@@ -332,10 +333,23 @@
                 }
 
                 filteredProducts.forEach(product => {
-                    let displayPrice = isWholesale ? Math.round(product.basePrice * 0.60 * 100) / 100 : product.basePrice;
-                    let priceHTML = isWholesale 
-                        ? `<p><span class="original-price">£${product.basePrice.toFixed(2)}</span> £${displayPrice.toFixed(2)}</p>` 
-                        : `<p>£${displayPrice.toFixed(2)}</p>`;
+                    const sectionList = Array.isArray(product.sections)
+                        ? product.sections
+                        : (product.sections ? product.sections.split(',').map(s => s.trim()) : []);
+                    const onPrintSale = !isWholesale && sectionList.some(s => s.toLowerCase() === 'print sale');
+
+                    let displayPrice = isWholesale
+                        ? Math.round(product.basePrice * 0.60 * 100) / 100
+                        : (onPrintSale ? Math.round(product.basePrice * 0.50 * 100) / 100 : product.basePrice);
+
+                    let priceHTML;
+                    if (isWholesale) {
+                        priceHTML = `<p><span class="original-price">£${product.basePrice.toFixed(2)}</span> £${displayPrice.toFixed(2)}</p>`;
+                    } else if (onPrintSale) {
+                        priceHTML = `<p><span class="original-price">£${product.basePrice.toFixed(2)}</span> <span class="sale-price">£${displayPrice.toFixed(2)}</span></p>`;
+                    } else {
+                        priceHTML = `<p>£${displayPrice.toFixed(2)}</p>`;
+                    }
 
                     let thumbPath = product.mainImage ? `images/${product.mainImage.replace(/\.jpg$/i, '-thumb.jpg').replace(/\.png$/i, '-thumb.png')}` : 'placeholder.jpg';
                     let originalPath = product.mainImage ? `images/${product.mainImage}` : 'placeholder.jpg';
