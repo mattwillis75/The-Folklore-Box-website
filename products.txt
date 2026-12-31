@@ -3024,7 +3024,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Erl King Art Print – Matt Willis, German Folklore (A4)
 Main Image: images/print-a4-erl-king-art-1.jpg
 Images: images/print-a4-erl-king-art-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: Standard
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -3120,7 +3120,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Happisburgh Torso A4 Print - Matt Willis, Gothic Art
 Main Image: images/print-a4-happisburgh-torso-matt-1.jpg
 Images: images/print-a4-happisburgh-torso-matt-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: Standard
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -3415,7 +3415,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Mother Gabley Art Print – Norfolk Folklore, Gothic Illustration
 Main Image: images/item-mother-gabley-art-1.jpg
 Images: images/item-mother-gabley-art-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
@@ -3769,7 +3769,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: The Ghoul A4 Print, Matt Willis Folklore Art
 Main Image: images/print-a4-ghoul-matt-willis-1.jpg
 Images: images/print-a4-ghoul-matt-willis-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: Standard
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
