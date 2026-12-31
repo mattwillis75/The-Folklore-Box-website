@@ -87,6 +87,8 @@
         .filter-btn { background: transparent; color: var(--text-muted); border: none; border-bottom: 1px solid #222; border-left: 2px solid transparent; padding: 0.8rem 1rem; cursor: pointer; border-radius: 0; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; transition: all var(--transition-speed); font-family: var(--font-body); font-weight: 600; text-align: left; width: 100%; box-sizing: border-box; }
         .filter-btn:last-child { border-bottom: none; }
         .filter-btn.active, .filter-btn:hover { border-left-color: var(--accent-red); color: var(--text-light); background: rgba(204, 0, 0, 0.05); }
+        .filter-btn.print-sale-btn { background: var(--accent-red); color: #ffffff; border-left: 3px solid var(--accent-red); font-weight: 600; }
+        .filter-btn.print-sale-btn:hover, .filter-btn.print-sale-btn.active { background: #e60000; color: #ffffff; border-left-color: #ffffff; }
 
         .product-card { background: #111; border: 1px solid #333; border-radius: 4px; transition: border-color 0.3s ease, transform 0.3s ease; cursor: pointer; position: relative; display: flex; flex-direction: column; height: 100%; }
         .product-card:hover { border-color: var(--accent-red) !important; transform: translateY(-5px); }
@@ -301,11 +303,21 @@
 
             function buildFilters() {
                 if(!filterBar) return;
-                // NEW: Added 'event' argument to the onclick handlers
-                filterBar.innerHTML = `<button class="filter-btn active" onclick="filterCategory('All', event)">All Goods</button>`;
-                Array.from(availableCategories).sort().forEach(category => {
-                    filterBar.innerHTML += `<button class="filter-btn" onclick="filterCategory('${category.replace(/'/g, "\\'")}', event)">${category}</button>`;
+                const sortedCategories = Array.from(availableCategories).sort();
+                const printSaleCat = sortedCategories.find(c => c.toLowerCase() === 'print sale');
+                const otherCategories = sortedCategories.filter(c => c.toLowerCase() !== 'print sale');
+
+                let html = '';
+                if (printSaleCat) {
+                    html += `<button class="filter-btn print-sale-btn" onclick="filterCategory('${printSaleCat.replace(/'/g, "\\'")}', event)">${printSaleCat}</button>`;
+                }
+                html += `<button class="filter-btn active" onclick="filterCategory('All', event)">All Goods</button>`;
+
+                otherCategories.forEach(category => {
+                    html += `<button class="filter-btn" onclick="filterCategory('${category.replace(/'/g, "\\'")}', event)">${category}</button>`;
                 });
+
+                filterBar.innerHTML = html;
             }
 
             function renderGrid(filterValue) {
