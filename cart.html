@@ -53,7 +53,7 @@
         .cart-shipping-selector select { width: 100%; padding: 1rem; background: #111; color: #fff; border: 1px solid #333; border-radius: 3px; cursor: pointer; font-family: 'Lato', sans-serif; font-size: 1rem; }
         
         .cart-breakdown { margin-bottom: 1.5rem; color: #aaa; font-size: 1.1rem; }
-        .cart-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .cart-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
         .cart-total { font-size: 2rem; text-align: right; margin-bottom: 2rem; font-family: 'Spectral', serif; color: var(--accent-red); border-top: 1px solid #333; padding-top: 1.5rem; }
 
         .cart-warning { background: rgba(204, 0, 0, 0.1); border: 1px solid var(--accent-red); color: var(--accent-red); font-weight: bold; text-align: center; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; font-size: 0.95rem; display: none; }
@@ -74,7 +74,10 @@
         .promo-input-row button:hover { background: #a30000; }
         .promo-msg { margin-top: 0.6rem; font-size: 0.9rem; min-height: 1.2em; }
         .promo-msg.success { color: #4ade80; }
+        .promo-msg.warning { color: #f59e0b; }
         .promo-msg.error { color: var(--accent-red); }
+        .promo-remove-inline { background: none; border: none; color: #888; cursor: pointer; font-size: 1.15rem; margin-left: 0.4rem; padding: 0 0.2rem; vertical-align: middle; transition: color 0.2s; }
+        .promo-remove-inline:hover { color: var(--accent-red); }
         .cart-gift-item { background: rgba(204, 0, 0, 0.08); border: 1px dashed var(--accent-red); border-radius: 4px; padding: 1rem 1.25rem; margin-top: 1rem; }
         .gift-free-label { color: #4ade80; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
 
@@ -134,6 +137,13 @@
                 
                 <div class="cart-breakdown">
                     <div class="cart-row"><span>Items:</span><span id="cart-subtotal">£0.00</span></div>
+                    <div class="cart-row" id="cart-discount-row" style="display: none; color: #4ade80;">
+                        <span id="cart-discount-label">Discount:</span>
+                        <span>
+                            <span id="cart-discount-amount">-£0.00</span>
+                            <button type="button" class="promo-remove-inline" onclick="removePromoCode()" title="Remove code">&times;</button>
+                        </span>
+                    </div>
                     <div class="cart-row" id="cart-reward-row" style="display: none; color: #4ade80;">
                         <span id="cart-reward-label">Reward:</span>
                         <span>FREE</span>
@@ -172,12 +182,20 @@
             const cartWarning = document.getElementById('cart-warning');
             const paypalContainer = document.getElementById('paypal-button-container');
 
-            // Free Gift / Reward Codes (Add more codes here anytime)
-            const REWARD_CODES = {
+            // Promo & Reward Codes (Supports type: 'percent' with minSpend, or type: 'gift')
+            const PROMO_CODES = {
+                FOLKLORE25: {
+                    code: "FOLKLORE25",
+                    type: "percent",
+                    value: 25,
+                    minSpend: 25 // Minimum spend on items (before postage)
+                },
                 WIRDSTONPIN: {
                     code: "WIRDSTONPIN",
+                    type: "gift",
                     title: "Wirdston-in-the-Wold Standing Stone Pin Badge",
-                    label: "Wirdston-in-the-Wold Reward"
+                    label: "Wirdston-in-the-Wold Reward",
+                    minSpend: 0
                 }
             };
 
@@ -186,54 +204,19 @@
             const promoInput = document.getElementById('promo-code-input');
             const applyPromoBtn = document.getElementById('apply-promo-btn');
             const promoMsg = document.getElementById('promo-msg');
+            const discountRow = document.getElementById('cart-discount-row');
+            const discountLabel = document.getElementById('cart-discount-label');
+            const discountAmountEl = document.getElementById('cart-discount-amount');
             const rewardRow = document.getElementById('cart-reward-row');
             const rewardLabel = document.getElementById('cart-reward-label');
 
             let activePromo = null;
             if (!isWholesale) {
                 const savedCode = sessionStorage.getItem('folklorePromoCode');
-                if (savedCode && REWARD_CODES[savedCode]) {
-                    activePromo = REWARD_CODES[savedCode];
+                if (savedCode && PROMO_CODES[savedCode]) {
+                    activePromo = PROMO_CODES[savedCode];
                     if (promoInput) promoInput.value = savedCode;
                 }
-            }
-
-            function applyPromoCode() {
-                if (isWholesale) return;
-                const entered = promoInput.value.trim().toUpperCase();
-                if (!entered) {
-                    promoMsg.textContent = "Please enter a code.";
-                    promoMsg.className = "promo-msg error";
-                    return;
-                }
-                if (REWARD_CODES[entered]) {
-                    activePromo = REWARD_CODES[entered];
-                    sessionStorage.setItem('folklorePromoCode', entered);
-                    promoMsg.textContent = `Code applied: Free ${activePromo.title} added to your order!`;
-                    promoMsg.className = "promo-msg success";
-                    updateCartUI();
-                } else {
-                    promoMsg.textContent = "Sorry, that code isn't valid.";
-                    promoMsg.className = "promo-msg error";
-                }
-            }
-
-            window.removePromoCode = function() {
-                activePromo = null;
-                sessionStorage.removeItem('folklorePromoCode');
-                if (promoInput) promoInput.value = '';
-                if (promoMsg) { promoMsg.textContent = ''; promoMsg.className = 'promo-msg'; }
-                updateCartUI();
-            };
-
-            if (applyPromoBtn) applyPromoBtn.addEventListener('click', applyPromoCode);
-            if (promoInput) {
-                promoInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        applyPromoCode();
-                    }
-                });
             }
 
             let postalRates = {};
@@ -259,6 +242,105 @@
                 });
             } catch(e) { console.error("Could not load postal rates."); }
 
+            // Unified calculation helper used by UI, PayPal, EmailJS, and Google Sheets
+            function calculateTotals() {
+                let rawItemsTotal = 0;
+                let rawShippingTotal = 0;
+                let maxBase = 0;
+                let maxBaseItem = null;
+                const dest = destSelect.value;
+
+                cart.forEach(item => {
+                    const qty = item.quantity || 1;
+                    const displayPrice = isWholesale
+                        ? Math.round(item.price * 0.60 * 100) / 100
+                        : Math.round(item.price * 100) / 100;
+                    rawItemsTotal += displayPrice * qty;
+
+                    const rates = postalRates[item.postalClass];
+                    if (rates) {
+                        const baseRate = dest === 'uk' ? rates.ukBase : rates.intBase;
+                        if (baseRate > maxBase) { maxBase = baseRate; maxBaseItem = item; }
+                    }
+                });
+
+                if (isWholesale) {
+                    rawShippingTotal = 10.00;
+                } else {
+                    let baseRateApplied = false;
+                    cart.forEach(item => {
+                        const rates = postalRates[item.postalClass];
+                        if (rates) {
+                            const qty = item.quantity || 1;
+                            const baseRate = dest === 'uk' ? rates.ukBase : rates.intBase;
+                            const addRate = dest === 'uk' ? rates.ukAdd : rates.intAdd;
+                            if (item === maxBaseItem && !baseRateApplied) {
+                                rawShippingTotal += baseRate + (addRate * (qty - 1));
+                                baseRateApplied = true;
+                            } else {
+                                rawShippingTotal += addRate * qty;
+                            }
+                        }
+                    });
+                }
+
+                const itemsTotal = Math.round(rawItemsTotal * 100) / 100;
+                const shippingTotal = Math.round(rawShippingTotal * 100) / 100;
+
+                let discountAmount = 0;
+                let promoQualified = false;
+
+                if (activePromo && !isWholesale) {
+                    const minSpend = activePromo.minSpend || 0;
+                    // Change >= to > below if you want strictly over £25.00
+                    if (itemsTotal >= minSpend) {
+                        promoQualified = true;
+                        if (activePromo.type === 'percent') {
+                            discountAmount = Math.round(itemsTotal * (activePromo.value / 100) * 100) / 100;
+                            if (discountAmount > itemsTotal) discountAmount = itemsTotal;
+                        }
+                    }
+                }
+
+                const finalTotal = Math.round((itemsTotal - discountAmount + shippingTotal) * 100) / 100;
+                return { itemsTotal, shippingTotal, discountAmount, promoQualified, finalTotal };
+            }
+
+            function applyPromoCode() {
+                if (isWholesale) return;
+                const entered = promoInput.value.trim().toUpperCase();
+                if (!entered) {
+                    window.removePromoCode();
+                    return;
+                }
+                if (PROMO_CODES[entered]) {
+                    activePromo = PROMO_CODES[entered];
+                    sessionStorage.setItem('folklorePromoCode', entered);
+                    updateCartUI();
+                } else {
+                    promoMsg.textContent = "Sorry, that code isn't valid.";
+                    promoMsg.className = "promo-msg error";
+                }
+            }
+
+            window.removePromoCode = function() {
+                activePromo = null;
+                sessionStorage.removeItem('folklorePromoCode');
+                if (promoInput) promoInput.value = '';
+                if (promoMsg) { promoMsg.textContent = ''; promoMsg.className = 'promo-msg'; }
+                updateCartUI();
+            };
+
+            if (applyPromoBtn) applyPromoBtn.addEventListener('click', applyPromoCode);
+            if (promoInput) {
+                promoInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        applyPromoCode();
+                    }
+                });
+            }
+
             window.updateQuantity = function(index, delta) {
                 cart[index].quantity += delta;
                 if (cart[index].quantity <= 0) cart.splice(index, 1);
@@ -274,7 +356,6 @@
 
             function updateCartUI() {
                 cartItemsContainer.innerHTML = '';
-                let itemsTotal = 0; let shippingTotal = 0; let finalTotal = 0;
                 
                 if (cart.length === 0) {
                     cartItemsContainer.innerHTML = `<p style="color: #777; font-style: italic; text-align: center; padding: 2rem 0;">Your cart is currently empty.</p>`;
@@ -284,6 +365,7 @@
                     paypalContainer.style.display = 'none';
                     cartWarning.style.display = 'none';
                     if (promoBox) promoBox.style.display = 'none';
+                    if (discountRow) discountRow.style.display = 'none';
                     if (rewardRow) rewardRow.style.display = 'none';
                     if (optInBox) optInBox.style.display = 'none';
                     return;
@@ -293,21 +375,15 @@
                     if (optInBox) optInBox.style.display = isWholesale ? 'none' : 'block';
                 }
 
-                const dest = destSelect.value;
-                let maxBase = 0; let maxBaseItem = null;
-
                 cart.forEach((item, index) => {
                     const qty = item.quantity || 1;
-                    
-                    const displayPrice = isWholesale ? Math.round(item.price * 0.60 * 100) / 100 : item.price;
+                    const displayPrice = isWholesale
+                        ? Math.round(item.price * 0.60 * 100) / 100
+                        : Math.round(item.price * 100) / 100;
                     const itemTotalCost = displayPrice * qty;
-                    itemsTotal += itemTotalCost;
 
                     const sizeText = item.size ? `<br><span style="font-size:0.85rem; color:#888;">Size: ${item.size}</span>` : '';
-                    
-                    // NEW: Render the notes in italics under the product title if they exist
                     const notesText = item.notes ? `<br><span style="font-size:0.85rem; color:#aaa; font-style:italic;">Note: ${item.notes}</span>` : '';
-                    
                     const strikeThrough = isWholesale ? `<span style="text-decoration:line-through; font-size: 0.75rem; margin-right:5px;">£${item.price.toFixed(2)}</span>` : '';
 
                     cartItemsContainer.innerHTML += `
@@ -325,55 +401,53 @@
                             <button class="remove-btn" onclick="removeFromCart(${index})" title="Remove item">&times;</button>
                         </div>
                     `;
-                    
-                    const rates = postalRates[item.postalClass];
-                    if(rates) {
-                        const baseRate = dest === 'uk' ? rates.ukBase : rates.intBase;
-                        if(baseRate > maxBase) { maxBase = baseRate; maxBaseItem = item; }
-                    }
                 });
 
-                let baseRateApplied = false;
-                
-                if (isWholesale) {
-                    shippingTotal = 10.00;
-                } else {
-                    cart.forEach((item) => {
-                        const rates = postalRates[item.postalClass];
-                        if(rates) {
-                            const qty = item.quantity || 1;
-                            const baseRate = dest === 'uk' ? rates.ukBase : rates.intBase;
-                            const addRate = dest === 'uk' ? rates.ukAdd : rates.intAdd;
+                const { itemsTotal, shippingTotal, discountAmount, promoQualified, finalTotal } = calculateTotals();
 
-                            if (item === maxBaseItem && !baseRateApplied) {
-                                shippingTotal += baseRate + (addRate * (qty - 1));
-                                baseRateApplied = true;
-                            } else {
-                                shippingTotal += addRate * qty;
-                            }
-                        }
-                    });
-                }
-
-                finalTotal = itemsTotal + shippingTotal;
+                // Reset promo breakdown rows
+                if (discountRow) discountRow.style.display = 'none';
+                if (rewardRow) rewardRow.style.display = 'none';
 
                 if (activePromo && !isWholesale) {
-                    cartItemsContainer.innerHTML += `
-                        <div class="cart-item cart-gift-item">
-                            <div class="cart-item-title">
-                                ${activePromo.title}<br>
-                                <span style="font-size:0.85rem; color:#4ade80; font-weight:normal;">Code applied: ${activePromo.code}</span>
+                    if (activePromo.type === 'gift' && promoQualified) {
+                        cartItemsContainer.innerHTML += `
+                            <div class="cart-item cart-gift-item">
+                                <div class="cart-item-title">
+                                    ${activePromo.title}<br>
+                                    <span style="font-size:0.85rem; color:#4ade80; font-weight:normal;">Code applied: ${activePromo.code}</span>
+                                </div>
+                                <div class="cart-item-total gift-free-label">FREE</div>
+                                <button class="remove-btn" onclick="removePromoCode()" title="Remove reward">&times;</button>
                             </div>
-                            <div class="cart-item-total gift-free-label">FREE</div>
-                            <button class="remove-btn" onclick="removePromoCode()" title="Remove reward">&times;</button>
-                        </div>
-                    `;
-                    if (rewardRow && rewardLabel) {
-                        rewardLabel.textContent = `Free Gift (${activePromo.code}):`;
-                        rewardRow.style.display = 'flex';
+                        `;
+                        if (rewardRow && rewardLabel) {
+                            rewardLabel.textContent = `Free Gift (${activePromo.code}):`;
+                            rewardRow.style.display = 'flex';
+                        }
+                        if (promoMsg) {
+                            promoMsg.textContent = `Code applied: Free ${activePromo.title} added to your order!`;
+                            promoMsg.className = "promo-msg success";
+                        }
+                    } else if (activePromo.type === 'percent') {
+                        if (promoQualified && discountAmount > 0) {
+                            if (discountRow && discountLabel && discountAmountEl) {
+                                discountLabel.textContent = `Discount (${activePromo.code} - ${activePromo.value}% off):`;
+                                discountAmountEl.textContent = `-£${discountAmount.toFixed(2)}`;
+                                discountRow.style.display = 'flex';
+                            }
+                            if (promoMsg) {
+                                promoMsg.textContent = `Code applied: ${activePromo.value}% off (-£${discountAmount.toFixed(2)})!`;
+                                promoMsg.className = "promo-msg success";
+                            }
+                        } else {
+                            const remaining = Math.max(0, activePromo.minSpend - itemsTotal).toFixed(2);
+                            if (promoMsg) {
+                                promoMsg.textContent = `Code ${activePromo.code} saved — spend £${remaining} more on items to unlock ${activePromo.value}% off.`;
+                                promoMsg.className = "promo-msg warning";
+                            }
+                        }
                     }
-                } else if (rewardRow) {
-                    rewardRow.style.display = 'none';
                 }
 
                 document.getElementById('cart-subtotal').textContent = `£${itemsTotal.toFixed(2)}`;
@@ -402,7 +476,7 @@
                         setTimeout(() => {
                             const paypalEl = document.getElementById('paypal-button-container');
                             if (paypalEl) {
-                                const headerOffset = 110; // Leaves room for the fixed header
+                                const headerOffset = 110;
                                 const topPos = paypalEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
                                 window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
                             }
@@ -410,55 +484,29 @@
                     },
 
                     createOrder: function(data, actions) {
-                        let itemsTotal = 0; let shippingTotal = 0; let maxBase = 0; let maxBaseItem = null;
-                        const dest = destSelect.value;
-                        
-                        cart.forEach(item => {
-                            const qty = item.quantity || 1;
-                            const displayPrice = isWholesale ? Math.round(item.price * 0.60 * 100) / 100 : item.price;
-                            itemsTotal += displayPrice * qty;
-                            const rates = postalRates[item.postalClass];
-                            if(rates) {
-                                const baseRate = dest === 'uk' ? rates.ukBase : rates.intBase;
-                                if(baseRate > maxBase) { maxBase = baseRate; maxBaseItem = item; }
-                            }
-                        });
+                        const { itemsTotal, shippingTotal, discountAmount, promoQualified, finalTotal } = calculateTotals();
 
-                        let baseRateApplied = false;
-                        
-                        if (isWholesale) {
-                            shippingTotal = 10.00;
-                        } else {
-                            cart.forEach(item => {
-                                const rates = postalRates[item.postalClass];
-                                if(rates) {
-                                    const qty = item.quantity || 1;
-                                    const baseRate = dest === 'uk' ? rates.ukBase : rates.intBase;
-                                    const addRate = dest === 'uk' ? rates.ukAdd : rates.intAdd;
-                                    if (item === maxBaseItem && !baseRateApplied) {
-                                        shippingTotal += baseRate + (addRate * (qty - 1));
-                                        baseRateApplied = true;
-                                    } else {
-                                        shippingTotal += addRate * qty;
-                                    }
-                                }
-                            });
+                        if (isWholesale && itemsTotal < 75) {
+                            alert("Minimum wholesale spend of £75 not met.");
+                            return;
                         }
-                        
-                        // NEW: Update payload to show PayPal that notes are attached
+                        if (finalTotal <= 0) return;
+
                         const paypalItems = cart.map(item => {
-                            const displayPrice = isWholesale ? Math.round(item.price * 0.60 * 100) / 100 : item.price;
+                            const displayPrice = isWholesale
+                                ? Math.round(item.price * 0.60 * 100) / 100
+                                : Math.round(item.price * 100) / 100;
                             let itemName = item.title + (item.size ? ` (Size: ${item.size})` : '');
-                            if (item.notes) itemName += ` - (Notes Included)`; // Flag it in PayPal backend
+                            if (item.notes) itemName += ` - (Notes Included)`;
                             
                             return {
-                                name: itemName.substring(0, 127), // Max string limit for PayPal titles
+                                name: itemName.substring(0, 127),
                                 unit_amount: { currency_code: 'GBP', value: displayPrice.toFixed(2) },
                                 quantity: (item.quantity || 1).toString()
                             };
                         });
                         
-                        if (activePromo && !isWholesale) {
+                        if (activePromo && activePromo.type === 'gift' && promoQualified && !isWholesale) {
                             paypalItems.push({
                                 name: `FREE GIFT: ${activePromo.title} (${activePromo.code})`.substring(0, 127),
                                 unit_amount: { currency_code: 'GBP', value: '0.00' },
@@ -466,17 +514,20 @@
                             });
                         }
 
-                        if (isWholesale && itemsTotal < 75) { alert("Minimum wholesale spend of £75 not met."); return; }
-
-                        let finalTotal = itemsTotal + shippingTotal;
-                        if (finalTotal <= 0) return;
+                        const breakdown = {
+                            item_total: { currency_code: 'GBP', value: itemsTotal.toFixed(2) },
+                            shipping: { currency_code: 'GBP', value: shippingTotal.toFixed(2) }
+                        };
+                        if (discountAmount > 0) {
+                            breakdown.discount = { currency_code: 'GBP', value: discountAmount.toFixed(2) };
+                        }
 
                         return actions.order.create({
                             purchase_units: [{ 
                                 amount: { 
                                     currency_code: 'GBP', 
                                     value: finalTotal.toFixed(2),
-                                    breakdown: { item_total: { currency_code: 'GBP', value: itemsTotal.toFixed(2) }, shipping: { currency_code: 'GBP', value: shippingTotal.toFixed(2) } }
+                                    breakdown: breakdown
                                 },
                                 items: paypalItems
                             }],
@@ -486,29 +537,34 @@
                     onApprove: function(data, actions) {
                         return actions.order.capture().then(function(details) {
                             try {
+                                const { itemsTotal, shippingTotal, discountAmount, promoQualified, finalTotal } = calculateTotals();
                                 let orderBreakdown = "";
-                                let subtotal = 0;
+
                                 cart.forEach(item => {
-                                    const displayPrice = isWholesale ? Math.round(item.price * 0.60 * 100) / 100 : item.price;
+                                    const displayPrice = isWholesale
+                                        ? Math.round(item.price * 0.60 * 100) / 100
+                                        : Math.round(item.price * 100) / 100;
                                     const itemTotal = displayPrice * (item.quantity || 1);
-                                    subtotal += itemTotal;
                                     const sizeStr = item.size ? ` (Size: ${item.size})` : '';
-                                    
-                                    // NEW: Capture the note string with an indented line break for readability
                                     const noteStr = item.notes ? `\n   -> Note: ${item.notes}` : ''; 
-                                    
-                                    // Inject noteStr into the final order breakdown string sent to Sheets / EmailJS
                                     orderBreakdown += `${item.quantity || 1}x ${item.title}${sizeStr} - £${itemTotal.toFixed(2)}${noteStr}\n`;
                                 });
 
-                                if (activePromo && !isWholesale) {
-                                    orderBreakdown += `1x FREE GIFT: ${activePromo.title} (Code: ${activePromo.code}) - FREE\n`;
+                                let sheetDiscountText = '£0.00';
+                                if (isWholesale) {
+                                    sheetDiscountText = 'Wholesale Applied';
+                                } else if (activePromo && promoQualified) {
+                                    if (activePromo.type === 'gift') {
+                                        orderBreakdown += `1x FREE GIFT: ${activePromo.title} (Code: ${activePromo.code}) - FREE\n`;
+                                        sheetDiscountText = `${activePromo.code} (Free Pin Badge)`;
+                                    } else if (activePromo.type === 'percent' && discountAmount > 0) {
+                                        orderBreakdown += `\nDiscount Applied (${activePromo.code} - ${activePromo.value}% off): -£${discountAmount.toFixed(2)}\n`;
+                                        sheetDiscountText = `${activePromo.code} (-£${discountAmount.toFixed(2)})`;
+                                    }
                                 }
 
-                                const shippingCostEl = document.getElementById('cart-shipping-cost');
-                                const totalPaidEl = document.getElementById('cart-total');
-                                const shippingCostText = shippingCostEl ? shippingCostEl.textContent : '£0.00';
-                                const totalPaidText = totalPaidEl ? totalPaidEl.textContent.replace('Total: ', '') : '£0.00';
+                                const shippingCostText = `£${shippingTotal.toFixed(2)}`;
+                                const totalPaidText = `£${finalTotal.toFixed(2)}`;
 
                                 const templateParams = {
                                     to_name: details.payer.name.given_name,
@@ -521,21 +577,8 @@
                                 if (typeof emailjs !== 'undefined') {
                                     emailjs.send('service_zmm27cb', 'template_ld7uqbh', templateParams)
                                         .catch(err => console.error('Customer email failed...', err));
-                                    
-                                    // Optional Option 2 Admin Email (if you set it up):
-                                    // const adminParams = {
-                                    //     customer_name: details.payer.name.given_name,
-                                    //     customer_email: details.payer.email_address,
-                                    //     order_details: orderBreakdown,
-                                    //     shipping_cost: shippingCostText,
-                                    //     total_paid: totalPaidText,
-                                    //     reply_to: details.payer.email_address
-                                    // };
-                                    // emailjs.send('service_zmm27cb', 'YOUR_ADMIN_TEMPLATE_ID', adminParams)
-                                    //     .catch(err => console.error('Admin email failed...', err));
                                 }
 
-                                let shippingAddress = "No address provided";
                                 let flatAddress = "No address provided";
                                 let addr = {};
                                 let shipName = details.payer.name.given_name + ' ' + (details.payer.name.surname || '');
@@ -566,9 +609,9 @@
                                     postcode: addr.postal_code || "",
                                     country_code: addr.country_code || "GBR",
                                     order_details: orderBreakdown.trim(),
-                                    subtotal: '£' + subtotal.toFixed(2),
+                                    subtotal: '£' + itemsTotal.toFixed(2),
                                     shipping_cost: shippingCostText,
-                                    discount: isWholesale ? 'Wholesale Applied' : (activePromo ? `${activePromo.code} (Free Pin Badge)` : '£0.00'),
+                                    discount: sheetDiscountText,
                                     total_paid: totalPaidText,
                                     order_id: details.id
                                 };
@@ -604,8 +647,8 @@
                                 }).catch(error => {
                                     console.error('Error saving order payload:', error);
                                 }).finally(() => {
-                                    // 🚨 WAIT for the fetch to finish before redirecting!
-                                    alert('Payment successful! We have received your order, ' + details.payer.name.given_name + ', and an email confirmation will be sent to you shortly.');
+                                    const thankYouNote = isWholesale ? '' : ' We have also included a 25% off thank-you code for your next order in your confirmation email!';
+                                    alert('Payment successful! We have received your order, ' + details.payer.name.given_name + ', and an email confirmation will be sent to you shortly.' + thankYouNote);
                                     cart = []; 
                                     activePromo = null;
                                     sessionStorage.removeItem('folklorePromoCode');
@@ -615,7 +658,6 @@
 
                             } catch (err) { 
                                 console.error('Checkout Data Error:', err);
-                                // Fallback just in case building the payload fails
                                 alert('Payment successful! We have received your order, ' + details.payer.name.given_name + ', and an email confirmation will be sent to you shortly.');
                                 cart = []; 
                                 activePromo = null;
