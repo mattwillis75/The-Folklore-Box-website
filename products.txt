@@ -2948,7 +2948,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Botanist A4 Print – Man of the Countryside Art
 Main Image: images/print-a4-botanist-man-of-1.jpg
 Images: images/print-a4-botanist-man-of-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: Standard
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
