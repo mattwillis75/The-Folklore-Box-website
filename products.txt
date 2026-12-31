@@ -2924,7 +2924,7 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 Title: Angel Toes A4 Print - Gothic Font Carving Art
 Main Image: images/print-a4-angel-toes-gothic-1.jpg
 Images: images/print-a4-angel-toes-gothic-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: Standard
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
