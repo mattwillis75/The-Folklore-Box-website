@@ -5378,7 +5378,7 @@ Sections: A4 Prints, Print Sale
 Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
-Item Cost: 
+Item Cost: 12
 Stock: 10
 Stock S: 10
 Stock M: 10
