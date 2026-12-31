@@ -470,7 +470,7 @@
                                 ${keywordsHtml}
 
                                 <button id="toggle-btn-${index}" class="toggle-comments-btn" onclick="window.toggleComments('${index}', '${entry.title.replace(/'/g, "\\'")}')">
-                                    Load Comments
+                                    Read Comments
                                 </button>
                                 
                                 <div id="comments-section-${index}" class="comments-section">
@@ -614,7 +614,7 @@
         } else {
             // Close section
             section.style.display = 'none';
-            btn.textContent = 'Load Comments';
+            btn.textContent = 'Read Comments';
         }
     };
 
