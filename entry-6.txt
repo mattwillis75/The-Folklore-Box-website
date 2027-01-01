@@ -1,6 +1,6 @@
 Date: 2027-01-01
 Title: A Knock at the Midwinter Door
-Image: images/mari-lwyd-arch.jpg
+Image: images/mari-lwyd-arch-black.jpg
 Orientation: portrait
 Keywords: Mari Lwyd, Wassailing, Midwinter
 
