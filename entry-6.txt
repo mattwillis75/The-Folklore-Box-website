@@ -5,15 +5,13 @@ Orientation: portrait
 Keywords: Mari Lwyd, Wassailing, Midwinter
 
 Text:
-A Knock at the Midwinter Door
-
 Picture a freezing winter night in Glamorgan, sometime in December or January, a couple of centuries ago. Emerging from the dark lanes is a bizarre procession, making its way from house to house by lantern light. At its front is a terrifying figure: a horse's skull covered in a white sheet, decorated with ribbons and bells, snapping its jaws at those they pass.
 
 Upon arriving at a house, the group doesn't simply knock to gain entry; they begin to sing and challenge those inside to an improvised rhyming contest. It is only when the household can no longer reply that the door is opened, allowing the party to enter, eat, drink, and warm itself by the fire.
 
 This is the Mari Lwyd, an example of winter mischief and folk theatre, and one of the last remaining wassailing traditions in Britain.
 
-What is Wassailing?
+**What is Wassailing?**
 
 The word wassail is derived from the Old English toast waes hael, meaning "be in good health". Winter wassailing in Britain historically consisted of two separate traditions. The first, and most common today, is orchard-visiting, where revellers would go into the orchard and sing to, and bless, the apple trees with cider and pieces of toast hung in the branches, in the hope of a good harvest. The second is house-visiting, where groups of people would travel from house to house to sing for food, drink, and to bring good luck to the occupants of the house for the coming year.
 
@@ -23,7 +21,7 @@ The Mari Lwyd is an example of the latter, which in Wales was known as gwaseila 
 ("Draw the bolts, open the doors, give welcome to the wassailing boys.")
 Before the doorstep performance could begin, the wassailers had to build the creature that would be the show's main attraction.
 
-Anatomy of the Mari
+**Anatomy of the Mari**
 
 An 1888 account of the Glamorgan Mari Lwyd, by antiquarian David Jones, describes the skull of a horse being padded, covered with white calico, and fitted with a hinged lower jaw, which the person hidden inside could snap shut using a string.
 
@@ -31,8 +29,8 @@ Broken pieces of a beer bottle, with the sharp edges smoothed down, were used fo
 
 A bridle was then attached to the skull to allow the leader to guide the Mari Lwyd. The head and neck were then decorated with rosettes and streamers. According to David Jones, once the Mari Lwyd was finished, it was "a sight to see!" Jonathan Ceredig Davies, writing in 1911, states that if a horse's skull could not be found, villagers would construct a skull from straw and rags.
 
- 
-The Entourage and the Doorstep Duel
+** 
+The Entourage and the Doorstep Duel**
 
 The Mari Lwyd was rarely seen on her own. Folklorist Trefor M. Owen listed various characters who would accompany the horse as it went from door to door.
 
@@ -53,7 +51,7 @@ And God send him a happy New Year."
 
 — David Jones, "The Mari Lwyd: A Twelfth Night Custom", Archaeologia Cambrensis, Fifth Series, Vol. 5 (October 1888), pp. 389–393.
 
-Pagan Roots or Bilingual Pun?
+**Pagan Roots or Bilingual Pun?**
 
 Some believe the Mari Lwyd is a Celtic pagan custom representing the horse goddess Epona or Rhiannon from the Mabinogion. Both Ronald Hutton and E. C. Cawte state they have found no written evidence of this. The earliest account of this custom is from 1800, written by Rev. John Evans, when he described a rowdy New Year custom in Wales with someone dressed as a horse, although he did not refer to it as Mari Lwyd.
 
@@ -63,7 +61,7 @@ Early writers such as William Roberts and David Jones refer to the Mari as "Bles
 
 More recently, folklorists have generally chosen not to propose any single theory. Trefor M. Owen, Ronald Hutton, and Rhiannon Ifans have suggested that in South Wales the English word "mare" would have been pronounced "Mari" and joined with the Welsh word llwyd to mean "grey". No doubt those taking part in the custom would have seen, and taken advantage of, the pun on "Grey Mare" and "Blessed Mary".
 
-Decline and Revival
+**Decline and Revival**
 
 In the early and mid-twentieth century the Mari Lwyd custom was still to be found in South Wales, before finally dying out there too. Trefor M. Owen lists some of the reasons for this as the decline of use of the Welsh language, and therefore use of the verses or pwnco, the hostility of the Nonconformist chapels to rowdy behaviour and drinking, and the introduction of Victorian ways of celebrating Christmas inside the home.
 
@@ -71,7 +69,7 @@ The custom, however, didn't die out completely. When live performances became ra
 
 The custom has since been re-established in various areas of Wales. In the 1960s the Mari Lwyd was taken out by the local folk group in Llangynwyd, and by the 1970s and 80s had spread further throughout Wales. Since the year 2000 even more groups have been established, including the annual Chepstow Wassail and Mari Lwyd, where both English and Welsh groups join together on Chepstow Bridge.
 
- British Cousins and Where to See One
+** British Cousins and Where to See One**
 
 The Mari Lwyd is specific to Wales, but E. C. Cawte lists several examples of "hooded animal" figures which wassail on winter visits throughout Britain. Figures representing the Hooden Horse (Kent), the Old Horse (Sheffield and Derbyshire), the Old Tup (Derbyshire), and the Soulers' Horse (Cheshire) can be seen touring English farms and taverns. My personal favourite is the "Ickeny" — a Norfolk dialect word meaning unruly, awkward, troublesome, or difficult to handle, used especially of stubborn or disobedient horses — a rather scary version of the Mari Lwyd brought out by the Norwich Pagan Moot to celebrate rituals such as Twelfth Night, when he appears in his dark winter garb.
 
