@@ -8,7 +8,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;600&family=Spectral:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;600;700&family=Spectral:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- REQUIRED FOR CHECKOUT: EmailJS & PayPal SDKs -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -164,6 +164,13 @@
         .entry-image, .carousel-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #111; }
         .entry-image { display: block; }
 
+        /* Portrait Image & Carousel Override */
+        .entry-image.portrait,
+        .carousel-container.portrait,
+        .carousel-container.portrait .carousel-image {
+            aspect-ratio: 3 / 4;
+        }
+
         /* Comments Section Styles */
         .comments-section { margin-top: 2rem; padding-top: 2rem; border-top: 1px dashed #333; display: none; }
 
@@ -197,6 +204,7 @@
         .entry-title { font-size: 2.2rem; margin: 0 0 1.5rem 0; line-height: 1.2; }
         .entry-text, .entry-text p { font-size: 1rem; line-height: 1.6; text-align: left; }
         .entry-text p { margin-bottom: 1.5rem; margin-top: 0; }
+        .entry-text strong { font-weight: 700; color: #ffffff; }
         
         .entry-keywords { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
         .keyword-tag { color: #888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; }
@@ -364,8 +372,9 @@
                     }
                     
                     const text = await response.text();
-                    const lines = text.split('\n');
-                    let entry = { textHtml: '', keywords: [], images: [] };
+                    const lines = text.replace(/\r\n/g, '\n').split('\n');
+                    let entry = { textHtml: '', keywords: [], images: [], orientation: 'landscape' };
+                    let rawTextLines = [];
                     let isParsingText = false;
 
                     lines.forEach(line => {
@@ -382,23 +391,30 @@
                                 }
                                 else if (key === 'title') entry.title = value;
                                 else if (key === 'image') entry.images = value.split(',').map(i => i.trim());
+                                else if (key === 'orientation') entry.orientation = value.toLowerCase();
                                 else if (key === 'keywords') entry.keywords = value.split(',').map(k => k.trim());
                                 else if (key === 'text') {
                                     isParsingText = true;
-                                    const firstLineText = value; 
-                                    if(firstLineText) entry.textHtml += `<p>${firstLineText}</p>`;
+                                    if (value) rawTextLines.push(value);
                                 }
                             }
                         } else {
-                            if (line.trim() === '') {
-                                entry.textHtml += `</p><p>`;
-                            } else {
-                                entry.textHtml += line + ' ';
-                            }
+                            rawTextLines.push(line);
                         }
                     });
 
-                    entry.textHtml = entry.textHtml.replace(/<p><\/p>/g, '');
+                    // Parse **bold** markdown and paragraphs
+                    const formattedBody = rawTextLines
+                        .join('\n')
+                        .trim()
+                        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+                    entry.textHtml = formattedBody
+                        .split(/\n\s*\n/)
+                        .map(para => para.trim())
+                        .filter(para => para !== '')
+                        .map(para => `<p>${para.replace(/\n/g, '<br>')}</p>`)
+                        .join('');
                     
                     if (entry.title) allEntries.push(entry);
                     currentIndex++;
@@ -434,19 +450,20 @@
                 entriesToRender.forEach((entry, index) => {
                     const dateObj = new Date(entry.date);
                     const formattedDate = dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+                    const orientationClass = entry.orientation === 'portrait' ? 'portrait' : '';
 
                     // Image / Carousel Logic
                     let imageHtml = '';
                     if (entry.images && entry.images.length > 0 && entry.images[0] !== "") {
                         if (entry.images.length === 1) {
-                            imageHtml = `<img src="${entry.images[0]}" alt="${entry.title}" class="entry-image">`;
+                            imageHtml = `<img src="${entry.images[0]}" alt="${entry.title}" class="entry-image ${orientationClass}">`;
                         } else {
                             let slides = entry.images.map((img, i) => 
                                 `<img src="${img}" alt="${entry.title} - Image ${i+1}" class="carousel-image ${i === 0 ? 'active' : ''}">`
                             ).join('');
 
                             imageHtml = `
-                                <div class="carousel-container" id="carousel-${index}">
+                                <div class="carousel-container ${orientationClass}" id="carousel-${index}">
                                     ${slides}
                                     <button class="carousel-btn prev" onclick="moveSlide(${index}, -1)">&#10094;</button>
                                     <button class="carousel-btn next" onclick="moveSlide(${index}, 1)">&#10095;</button>
