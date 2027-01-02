@@ -965,7 +965,7 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Hilltop Stones A4 Print, Henge Art by Matt Willis
+Title: Hilltop Stones A4 Print - Henge Art
 Main Image: images/print-a4-hilltop-stones-henge-1.jpg
 Images: images/print-a4-hilltop-stones-henge-2.jpg, images/print-a4-hilltop-stones-henge-3.jpg, images/print-a4-hilltop-stones-henge-4.jpg
 Sections: A4 Art Prints
@@ -992,6 +992,8 @@ This print is also available at A5 size -
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0015
 ---
 Title: Sunlit Stones Print, Matt Willis Art, Henge A4 Print
 Main Image: images/print-a4-sunlit-stones-matt-1.jpg
