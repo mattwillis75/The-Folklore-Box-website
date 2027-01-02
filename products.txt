@@ -1027,11 +1027,11 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Standing Stones A4 Print, Moon Circle Henge Art
+Title: Standing Stones A4 Print
 Main Image: images/print-a4-standing-stones-moon-1.jpg
 Images: images/print-a4-standing-stones-moon-2.jpg, images/print-a4-standing-stones-moon-3.jpg, images/print-a4-standing-stones-moon-4.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -1050,6 +1050,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0052
 ---
 Title: Standing Stones A5 Print Set, Ancient Henge Art
 Main Image: images/print-a5-standing-stones-set-1.jpg
