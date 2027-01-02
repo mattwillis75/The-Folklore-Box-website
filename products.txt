@@ -3529,11 +3529,11 @@ Thanks for looking!
 
 SKU0025
 ---
-Title: Queen of Elphame A4 Print – Matt Willis Fairy Art, Scottish Folklore
+Title: Queen of Elphame A4 Print
 Main Image: images/print-a4-queen-of-elphame-1.jpg
 Images: images/print-a4-queen-of-elphame-2.jpg
-Sections: A4 Art Prints
-Size: Standard
+Sections: A4 Art Prints, Print Sale
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3556,6 +3556,8 @@ Please note - frame not included. Fits standard A4 frame or mount.
 Delivery: This A4 print comes  wrapped in a bio degradable cellophane bag, and sent in a rigid card envelope to protect it on it's journey through the post. It will be dispatched between 1-3 business days of payment being received. 
 
 Thanks for looking!
+
+SKU0061
 ---
 Title: The Oak Tree A4 Print
 Main Image: images/print-a4-spooky-oak-tree-1.jpg
