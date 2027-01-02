@@ -3179,7 +3179,7 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Hobgoblin A4 Print, Naughty House Spirit Illustration
+Title: Hobgoblin A4 Print
 Main Image: images/print-a4-hobgoblin-naughty-house-1.jpg
 Images: images/print-a4-hobgoblin-naughty-house-2.jpg
 Sections: A4 Art Prints
@@ -3202,6 +3202,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0016
 ---
 Title: Jack Valentine Illustration Print - Shuck Zine Cover Art
 Main Image: images/zine-jack-valentine-illustration-1.jpg
