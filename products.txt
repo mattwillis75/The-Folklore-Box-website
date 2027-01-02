@@ -3294,7 +3294,7 @@ SKU0018
 Title: Lunantisidhe A4 Print – Blackthorn Folklore Art
 Main Image: images/print-a4-lunantisidhe-moon-fairy-1.jpg
 Images: images/print-a4-lunantisidhe-moon-fairy-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
