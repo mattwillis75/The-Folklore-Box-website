@@ -3779,7 +3779,7 @@ Delivery: This A4 print comes  wrapped in a bio degradable cellophane bag, and s
 
 Thanks for looking!
 ---
-Title: Wyvern Art Print, Dragon on Standing Stone, Fantasy Illustration
+Title: The Wyvern A4 Print -  Dragon on Standing Stone
 Main Image: images/item-wyvern-art-dragon-1.jpg
 Images: images/item-wyvern-art-dragon-2.jpg, images/item-wyvern-art-dragon-3.jpg, images/item-wyvern-art-dragon-4.jpg
 Sections: A4 Art Prints
@@ -3804,6 +3804,8 @@ The Wyvern print also ships with a mini print measuring 90x90mm. Mini print vari
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0048
 ---
 Title: Bridge Troll A5 Print - Dark Folklore Illustration
 Main Image: images/print-a5-bridge-troll-dark-1.jpg
