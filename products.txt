@@ -3693,11 +3693,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0037
 ---
-Title: The Swamp God A4 Art Print, Folklore Illustration
+Title: The Swamp God A4 Print
 Main Image: images/print-a4-swamp-god-art-1.jpg
-Images: images/print-a4-swamp-god-art-2.jpg, images/print-a4-swamp-god-art-3.jpg, images/print-a4-swamp-god-art-4.jpg, images/print-a4-swamp-god-art-5.jpg
-Sections: A4 Art Prints
-Size: Standard
+Images: images/print-a4-swamp-god-art-2.jpg, images/print-a4-swamp-god-art-3.jpg, images/print-a4-swamp-god-art-4.jpg
+Sections: A4 Art Prints, Print Sale
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3718,6 +3718,8 @@ The Swamp God print also ships with a mini print measuring 90x90mm. Mini print v
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0060
 ---
 Title: The Wicker Man Lord Summerisle A4 Print - Wickerman
 Main Image: images/print-a4-wickerman-lord-summerisle-1.jpg
