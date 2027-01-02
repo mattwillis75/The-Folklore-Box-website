@@ -3447,11 +3447,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0039
 ---
-Title: Nuckelavee Print – Matt Willis, Scottish Folklore Art (A4)
+Title: The Nuckelavee A4 Print
 Main Image: images/print-a4-nuckelavee-matt-willis-1.jpg
 Images: images/print-a4-nuckelavee-matt-willis-2.jpg
-Sections: A4 Art Prints
-Size: Standard
+Sections: A4 Art Prints, Print Sale
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3470,6 +3470,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0059
 ---
 Title: Possessed Puppeteer A4 Print
 Main Image: images/print-a4-possessed-puppeteer-by-1.jpg
