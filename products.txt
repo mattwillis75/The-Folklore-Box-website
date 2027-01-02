@@ -3107,11 +3107,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0009
 ---
-Title: Green Man Print A4 - Matt Willis Pagan Folklore Art
+Title: Square Green Man A4 Print
 Main Image: images/print-a4-green-man-matt-1.jpg
 Images: images/print-a4-green-man-matt-2.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3130,6 +3130,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0028
 ---
 Title: Happisburgh Torso A4 Print - Matt Willis, Gothic Art
 Main Image: images/print-a4-happisburgh-torso-matt-1.jpg
