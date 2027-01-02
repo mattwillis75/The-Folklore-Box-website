@@ -3286,11 +3286,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0018
 ---
-Title: Lunantisidhe Moon Fairy A4 Print – Blackthorn Folklore Art
+Title: Lunantisidhe A4 Print – Blackthorn Folklore Art
 Main Image: images/print-a4-lunantisidhe-moon-fairy-1.jpg
 Images: images/print-a4-lunantisidhe-moon-fairy-2.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3309,6 +3309,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0020
 ---
 Title: Mari Lwyd A4 Print – Welsh Winter Folklore, Hobby Horse
 Main Image: images/print-a4-mari-lwyd-welsh-1.jpg
