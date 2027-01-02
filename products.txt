@@ -3214,8 +3214,8 @@ SKU0058
 Title: Hobgoblin A4 Print
 Main Image: images/print-a4-hobgoblin-naughty-house-1.jpg
 Images: images/print-a4-hobgoblin-naughty-house-2.jpg
-Sections: A4 Art Prints
-Size: Standard
+Sections: A4 Art Prints, Print Sale
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
