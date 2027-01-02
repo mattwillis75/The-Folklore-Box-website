@@ -3659,11 +3659,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0035
 ---
-Title: The Magician's Skull A4 Print by Matt Willis
+Title: The Magician's Skull A4 Print
 Main Image: images/print-a4-magicians-skull-by-1.jpg
 Images: images/print-a4-magicians-skull-by-2.jpg, images/print-a4-magicians-skull-by-3.jpg, images/print-a4-magicians-skull-by-4.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3682,6 +3682,8 @@ The Magician's Skull print also ships with a mini print measuring 90x90mm. Mini 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0037
 ---
 Title: The Swamp God A4 Art Print, Folklore Illustration
 Main Image: images/print-a4-swamp-god-art-1.jpg
