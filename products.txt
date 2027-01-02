@@ -3484,11 +3484,11 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Possessed Puppeteer A4 Print by Matt Willis ~ The Folklore Box ~ The Folk Lore Box ~ TheFolkloreBox ~ Shuck
+Title: Possessed Puppeteer A4 Print 
 Main Image: images/print-a4-possessed-puppeteer-by-1.jpg
 Images: images/print-a4-possessed-puppeteer-by-2.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3507,6 +3507,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0024
 ---
 Title: Possessed Victorian Woman Art Print, Folklore Illustration (A4)
 Main Image: images/print-a4-possessed-victorian-woman-1.jpg
