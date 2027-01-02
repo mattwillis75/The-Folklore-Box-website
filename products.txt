@@ -3053,7 +3053,7 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Folklore Girl A4 Art Print – Gothic Witch, Esoteric Illustration
+Title: Folklore Girl A4 Print – Gothic Witch, Esoteric Illustration
 Main Image: images/print-a4-folklore-girl-art-1.jpg
 Images: images/print-a4-folklore-girl-art-2.jpg
 Sections: A4 Art Prints
@@ -3076,6 +3076,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0008
 ---
 Title: Forbidden Tome A4 Print – British Folklore Art by Matt Willis
 Main Image: images/print-a4-forbidden-tome-british-1.jpg
