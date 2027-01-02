@@ -3372,7 +3372,7 @@ SKU0055
 Title: The Mermaid of Marden A4 Print
 Main Image: images/print-a4-mermaid-of-marden-1.jpg
 Images: images/print-a4-mermaid-of-marden-2.jpg
-Sections: A4 Art Prints
+Sections: A4 Art Prints, Print Sale
 Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
