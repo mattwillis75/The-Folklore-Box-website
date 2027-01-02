@@ -1364,11 +1364,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0029
 ---
-Title: Forest Stone Print, Ancient Standing Stone Illustration (A4)
+Title: Forest Stone A4 Print - Ancient Standing Stone
 Main Image: images/print-a4-forest-stone-ancient-1.jpg
 Images: images/print-a4-forest-stone-ancient-2.jpg, images/print-a4-forest-stone-ancient-3.jpg, images/print-a4-forest-stone-ancient-4.jpg, images/print-a4-forest-stone-ancient-5.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -1387,6 +1387,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition. 
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0049
 ---
 Title: The Procession A4 Print
 Main Image: images/print-a4-procession-by-matt-1.jpg
