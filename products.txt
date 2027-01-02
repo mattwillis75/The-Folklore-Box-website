@@ -1956,7 +1956,7 @@ The Tote Bag is made from 100% Recycled Westford Mill cotton.
 
 ** Please be aware that delivery can take up to 10 days on this item. Email us if you would like it quicker and we will let you know if this is possible. **
 ---
-Title: A4 Print Leaping Shuck
+Title: Black Shuck Leaping A4 Print
 Main Image: images/A4-print-shuck-leaping-1.jpg
 Images: 
 Sections: A4 Art Prints, Black Shuck
@@ -1977,6 +1977,8 @@ Black Shuck is a legendary ghostly black dog from English folklore said to roam 
 During a violent thunderstorm,on August 4, 1577, the beast allegedly burst through the doors of St Mary's Church, struck down members of the congregation, and killed two people. Scorched claw marks left on the church door are still pointed to today as the "devil's fingerprints".
 
 On the exact same day, about 13 miles away at Holy Trinity Church in Blythburgh, the spectral hound reportedly burst inside, killed a man and a boy, and caused the steeple to collapse through the roof, leaving matching scorch marks on the north door.
+
+SKU0005
 ---
 Title: Black Shuck Head A4 Print
 Main Image: images/A4-print-shuck-head-1.jpg
