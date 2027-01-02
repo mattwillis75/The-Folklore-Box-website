@@ -1328,11 +1328,11 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Standing Stones Under Moonlight Print, Henge Folklore Art (A4)
+Title: Standing Stones Under Moonlight A4 Print
 Main Image: images/print-a4-standing-stones-under-1.jpg
 Images: images/print-a4-standing-stones-under-2.jpg, images/print-a4-standing-stones-under-3.jpg, images/print-a4-standing-stones-under-4.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -1355,6 +1355,8 @@ This print is also available at A5 size -
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0029
 ---
 Title: Forest Stone Print, Ancient Standing Stone Illustration (A4)
 Main Image: images/print-a4-forest-stone-ancient-1.jpg
