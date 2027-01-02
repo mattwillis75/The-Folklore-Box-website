@@ -3575,11 +3575,11 @@ Delivery: This A4 print comes  wrapped in a bio degradable cellophane bag, and s
 
 Thanks for looking!
 ---
-Title: The Bower A4 Print - Matt Willis, British Folklore Art
+Title: The Bower A4 Print
 Main Image: images/print-a4-bower-matt-willis-1.jpg
 Images: images/print-a4-bower-matt-willis-2.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3598,6 +3598,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bags and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SJU0032
 ---
 Title: The Cailleach A4 Print – Gaelic Winter Folklore Art
 Main Image: images/print-a4-cailleach-gaelic-winter-1.jpg
