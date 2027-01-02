@@ -3369,11 +3369,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 If you are buying from outside mainland UK, you can contact me for a postal quote for combined items.
 ---
-Title: Mermaid of Marden A4 Print – Folklore Art on 350gsm Card
+Title: The Mermaid of Marden A4 Print
 Main Image: images/print-a4-mermaid-of-marden-1.jpg
 Images: images/print-a4-mermaid-of-marden-2.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3392,6 +3392,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0038
 ---
 Title: Mother Gabley  A4 Print – Norfolk Folklore
 Main Image: images/item-mother-gabley-art-1.jpg
