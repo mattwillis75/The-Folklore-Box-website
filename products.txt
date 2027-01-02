@@ -3703,11 +3703,11 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: The Wickerman A4 Print - Lord Summerisle, Folklore Art
+Title: The Wicker Man Lord Summerisle A4 Print - Wickerman
 Main Image: images/print-a4-wickerman-lord-summerisle-1.jpg
 Images: images/print-a4-wickerman-lord-summerisle-2.jpg, images/print-a4-wickerman-lord-summerisle-3.jpg, images/print-a4-wickerman-lord-summerisle-4.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3730,6 +3730,8 @@ Please note - frame not included. Fits standard A4 frame or mount.
 Delivery: This A4 print comes  wrapped in a bio degradable cellophane bag, and sent in a rigid card envelope to protect it on it's journey through the post. It will be dispatched between 1-3 business days of payment being received. 
 
 Thanks for looking!
+
+SKU0051
 ---
 Title: Woman Under Tree A4 Print - Matt Willis Art, Folklore Illustration
 Main Image: images/print-a4-woman-under-tree-1.jpg
