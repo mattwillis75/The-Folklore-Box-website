@@ -1384,7 +1384,7 @@ All my prints are flat packed in a recyclable cellophane bag and are sent in rig
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: The Procession A4 Print by Matt Willis - The Folklore Box - The Folk Lore Box - TheFolkLoreBox - ShuckZine - British Folklore
+Title: The Procession A4 Print
 Main Image: images/print-a4-procession-by-matt-1.jpg
 Images: images/print-a4-procession-by-matt-2.jpg
 Sections: A4 Art Prints
@@ -1407,6 +1407,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bags and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0040
 ---
 Title: Wirdston-in-the-Wold A4 Print by Matt Willis - Village ~The Folklore Box ~ TheFolkloreBox ~ The Folk Lore Box ~ Shuck
 Main Image: images/print-a4-wirdstoninthewold-by-matt-1.jpg
