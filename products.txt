@@ -1201,11 +1201,11 @@ Please be aware that there may be slight differences in colouring with each piec
 
 The uptmost care is taken with the packaging so this piece will be suitable to send as a gift. Let me know if you would like any sentiments included in the box and I will be happy to write them for you.
 ---
-Title: The Ceremony A4 Print by Matt Willis thefolklorebox ~ the folklore box ~ shuck ~ standing stones ~ henge ~ circle
+Title: The Ceremony A4 Print
 Main Image: images/print-a4-ceremony-by-matt-1.jpg
 Images: images/print-a4-ceremony-by-matt-2.jpg, images/print-a4-ceremony-by-matt-3.jpg, images/print-a4-ceremony-by-matt-4.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -1224,6 +1224,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition. 
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0033
 ---
 Title: Sun Dolmen & Moon Henge A5 Print Set
 Main Image: images/print-a5-sun-dolmen-moon-1.jpg
