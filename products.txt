@@ -2947,11 +2947,11 @@ All my prints are flat packed in a recyclable cellophane bags and are sent in ri
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 ---
-Title: Angel Toes A4 Print - Gothic Font Carving Art
+Title: Angel Toes A4 Print - Gothic Font Carving
 Main Image: images/print-a4-angel-toes-gothic-1.jpg
 Images: images/print-a4-angel-toes-gothic-2.jpg
-Sections: A4 Art Prints
-Size: Standard
+Sections: A4 Art Prints, Print Sale
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -2970,6 +2970,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0056
 ---
 Title: The Botanist A4 Print
 Main Image: images/print-a4-botanist-man-of-1.jpg
