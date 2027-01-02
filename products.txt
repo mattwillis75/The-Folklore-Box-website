@@ -3339,11 +3339,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0050
 ---
-Title: Memento Mori Angel of Death A4 Print by Matt Willis - The Folklore Box ~ Thefolklorebox ~ The Folk Lore Box ~ Shuck ~ Gothic Horror ~ Angel
+Title: Angel of Death A4 Print
 Main Image: images/print-a4-memento-mori-angel-1.jpg
 Images: images/print-a4-memento-mori-angel-2.jpg, images/print-a4-memento-mori-angel-3.jpg, images/print-a4-memento-mori-angel-4.jpg
 Sections: A4 Art Prints
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3362,6 +3362,8 @@ All my MEMENTO MORI prints are flat packed in a recyclable cellophane bag.  They
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
 
 If you are buying from outside mainland UK, you can contact me for a postal quote for combined items.
+
+SKU0055
 ---
 Title: The Mermaid of Marden A4 Print
 Main Image: images/print-a4-mermaid-of-marden-1.jpg
