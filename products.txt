@@ -3307,11 +3307,11 @@ If you purchase along with other items from my shop and a "do not bend envelope"
 
 SKU0020
 ---
-Title: Mari Lwyd A4 Print – Welsh Winter Folklore, Hobby Horse
+Title: Mari Lwyd A4 Print – Welsh Winter Folklore - Obby ‘Oss
 Main Image: images/print-a4-mari-lwyd-welsh-1.jpg
 Images: 
 Sections: A4 Art Prints, Mari Lwyd
-Size: Standard
+Size: A4 - 210 x 297mm
 Materials: 350gsm card, ink
 Postal Class: Second Class Large Letter
 Item Cost: 12
@@ -3330,6 +3330,8 @@ My A4 PRINTS are hand drawn and professionally printed onto lovely thick 350gsm 
 All my prints are flat packed in a recyclable cellophane bag and are sent in rigid protective packaging to ensure they arrive in pristine condition.   
 
 If you purchase along with other items from my shop and a "do not bend envelope" isn't suitable, your item will be sent in a PIP box with a depth of no more than 2cm.
+
+SKU0050
 ---
 Title: Memento Mori Angel of Death A4 Print by Matt Willis - The Folklore Box ~ Thefolklorebox ~ The Folk Lore Box ~ Shuck ~ Gothic Horror ~ Angel
 Main Image: images/print-a4-memento-mori-angel-1.jpg
